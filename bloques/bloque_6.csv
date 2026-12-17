@@ -1,0 +1,563 @@
+﻿ruta_id,nombre_ruta,origen_terminal_id,origen_terminal,origen_ciudad,origen_estado,destino_terminal_id,destino_terminal,destino_ciudad,destino_estado
+6,CANCÚN - COATZACOALCOS,100,Cancún,Cancún,Quintana Roo,147,Coatzacoalcos,Coatzacoalcos,Veracruz
+14,CDMX - PUEBLA,12,México Taxqueña,Ciudad de México,Ciudad de México,86,Paseo Destino,Puebla,Puebla
+22,XALAPA - MISANTLA,146,Xalapa CAXA,Xalapa Enríquez,Veracruz,358,Misantla,Misantla,Veracruz
+30,VERACRUZ - PUEBLA,143,Veracruz,Veracruz,Veracruz,84,Puebla CAPU,Puebla,Puebla
+38,ACAYUCAN - LAS CHOAPAS,158,Acayucan,Acayucan,Veracruz,173,Las Choapas,Las Choapas,Veracruz
+46,CDMX - MATAMOROS,10,Central México Norte,Ciudad de México,Ciudad de México,327,Matamoros,Matamoros,Tamaulipas
+54,TEHUACÁN - PUEBLA,90,Tehuacán,Tehuacán,Puebla,84,Puebla CAPU,Puebla,Puebla
+63,CDMX - CALPULALPAN,1,México TAPO,México TAPO,Ciudad de México,332,Calpulalpan,Calpulalpan,Tlaxcala
+86,HUATULCO - OAXACA,67,Huatulco,Santa María Huatulco,Oaxaca,62,Oaxaca,Oaxaca de Juárez,Oaxaca
+97,VILLAHERMOSA - PARAÍSO,121,Villahermosa,Villahermosa,Tabasco,129,Paraíso,Paraíso,Tabasco
+110,VILLAHERMOSA - MÉRIDA,121,Villahermosa,Villahermosa,Tabasco,176,Mérida Centro Histórico,Mérida,Yucatán
+118,MÉRIDA - TIZIMÍN,176,Mérida Centro Histórico,Mérida,Yucatán,392,Tizimín,Tizimín,Yucatán
+126,CANCÚN - CHIQUILÁ,100,Cancún,Cancún,Quintana Roo,120,Chiquilá,Chiquilá,Quintana Roo
+137,PUEBLA - CDMX,84,Puebla CAPU,Puebla,Puebla,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México
+145,CANCÚN - TULUM,100,Cancún,Cancún,Quintana Roo,112,Tulum,Tulum,Quintana Roo
+155,PUERTO ESCONDIDO - OAXACA,252,Puerto Escondido,Puerto Escondido,Oaxaca,62,Oaxaca,Oaxaca de Juárez,Oaxaca
+165,XALAPA - CDMX,146,Xalapa CAXA,Xalapa Enríquez,Veracruz,3,México TAPO Lujo,México TAPO,Ciudad de México
+177,OAXACA - PUEBLA,62,Oaxaca,Oaxaca de Juárez,Oaxaca,84,Puebla CAPU,Puebla,Puebla
+188,CDMX - VERACRUZ,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,143,Veracruz,Veracruz,Veracruz
+198,CDMX - TEHUACÁN,1,México TAPO,México TAPO,Ciudad de México,90,Tehuacán,Tehuacán,Puebla
+207,VILLAHERMOSA - PUERTO ESCONDIDO,121,Villahermosa,Villahermosa,Tabasco,252,Puerto Escondido,Puerto Escondido,Oaxaca
+216,CDMX - ISLA,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,175,Isla,Isla,Veracruz
+224,CDMX - HUATUSCO,1,México TAPO,México TAPO,Ciudad de México,169,Huatusco,Huatusco,Veracruz
+234,VALLADOLID - TIZIMÍN,394,Valladolid,Valladolid,Yucatán,392,Tizimín,Tizimín,Yucatán
+243,VALLADOLID - MÉRIDA,394,Valladolid,Valladolid,Yucatán,176,Mérida Centro Histórico,Mérida,Yucatán
+253,ORIZABA - TEHUACÁN,151,Orizaba,Orizaba,Veracruz,90,Tehuacán,Tehuacán,Puebla
+263,VILLAHERMOSA - MAHAHUAL,121,Villahermosa,Villahermosa,Tabasco,316,Mahahual,Mahahual,Quintana Roo
+274,JUAN RODRÍGUEZ CLARA - VERACRUZ,353,Juan Rodríguez Clara,Juan Rodríguez Clara,Veracruz,143,Veracruz,Veracruz,Veracruz
+282,ORIZABA - CDMX,151,Orizaba,Orizaba,Veracruz,10,Central México Norte,Ciudad de México,Ciudad de México
+292,TULUM - EMILIANO ZAPATA,112,Tulum,Tulum,Quintana Roo,131,Emiliano Zapata Tab.,Emiliano Zapata,Tabasco
+304,PLAYA DEL CARMEN - PUEBLA,108,Playa del Carmen Turística,Playa del Carmen,Quintana Roo,84,Puebla CAPU,Puebla,Puebla
+315,ESCÁRCEGA - ACAYUCAN,27,Escárcega,Escárcega,Campeche,158,Acayucan,Acayucan,Veracruz
+326,OAXACA - POCHUTLA,62,Oaxaca,Oaxaca de Juárez,Oaxaca,68,Pochutla,San Pedro Pochutla,Oaxaca
+335,TLALNEPANTLA - GUTIÉRREZ ZAMORA,18,Tlalnepantla,Tlalnepantla,Estado de México,350,Gutiérrez Zamora,Gutiérrez Zamora,Veracruz
+346,OAXACA - TAPANATEPEC,62,Oaxaca,Oaxaca de Juárez,Oaxaca,81,Tapanatepec,Tapanatepec,Oaxaca
+356,CIUDAD MENDOZA - CDMX,341,Ciudad Mendoza,Ciudad Mendoza,Veracruz,10,Central México Norte,Ciudad de México,Ciudad de México
+366,MINATITLÁN - CÓRDOBA,159,Minatitlán,Minatitlán,Veracruz,150,Córdoba,Córdoba,Veracruz
+379,CIUDAD MENDOZA - MINATITLÁN,341,Ciudad Mendoza,Ciudad Mendoza,Veracruz,159,Minatitlán,Minatitlán,Veracruz
+389,HUAUTLA DE JIMÉNEZ - TEHUACÁN,244,Huautla de Jiménez,Huautla de Jiménez,Oaxaca,90,Tehuacán,Tehuacán,Puebla
+399,OAXACA - CDMX,65,Oaxaca Periférico,Oaxaca de Juárez,Oaxaca,10,Central México Norte,Ciudad de México,Ciudad de México
+407,CIUDAD DEL CARMEN - TUXTLA GUTIÉRREZ,24,Ciudad del Carmen,Ciudad del Carmen,Campeche,29,Tuxtla Gutiérrez,Tuxtla Gutiérrez,Chiapas
+415,MÉRIDA - TULUM,178,Mérida Terminal Paseo 60,Mérida,Yucatán,114,Tulum Zona Arqueológica,Tulum,Quintana Roo
+423,MINATITLÁN - MATÍAS ROMERO,159,Minatitlán,Minatitlán,Veracruz,250,Matías Romero,Matías Romero,Oaxaca
+431,JUCHITÁN - PALENQUE,246,Juchitán de Zaragoza,Juchitán de Zaragoza,Oaxaca,39,Palenque,Palenque,Chiapas
+440,PAPANTLA - VERACRUZ,364,Papantla de Olarte,Papantla de Olarte,Veracruz,143,Veracruz,Veracruz,Veracruz
+451,TEHUACÁN - CDMX,90,Tehuacán,Tehuacán,Puebla,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México
+459,TUXTLA GUTIÉRREZ - PUEBLA,29,Tuxtla Gutiérrez,Tuxtla Gutiérrez,Chiapas,84,Puebla CAPU,Puebla,Puebla
+468,CATEMACO - CÓRDOBA,339,Catemaco,Catemaco,Veracruz,150,Córdoba,Córdoba,Veracruz
+478,SAN CRISTÓBAL - PLAYA DEL CARMEN,35,San Cristóbal de las Casas,San Cristóbal de las Casas,Chiapas,108,Playa del Carmen Turística,Playa del Carmen,Quintana Roo
+487,VILLAHERMOSA - CÓRDOBA,121,Villahermosa,Villahermosa,Tabasco,150,Córdoba,Córdoba,Veracruz
+496,SAN CRISTÓBAL - PARAÍSO,35,San Cristóbal de las Casas,San Cristóbal de las Casas,Chiapas,129,Paraíso,Paraíso,Tabasco
+504,CATEMACO - MÉRIDA,339,Catemaco,Catemaco,Veracruz,176,Mérida Centro Histórico,Mérida,Yucatán
+515,COATZACOALCOS - XALAPA,147,Coatzacoalcos,Coatzacoalcos,Veracruz,146,Xalapa CAXA,Xalapa Enríquez,Veracruz
+524,COATZACOALCOS - HUIXTLA,147,Coatzacoalcos,Coatzacoalcos,Veracruz,191,Huixtla,Huixtla,Chiapas
+532,PLAYA DEL CARMEN - CAMPECHE,109,Playa del Carmen Alterna,Playa del Carmen,Quintana Roo,22,Campeche,Campeche,Campeche
+542,BACALAR - PALENQUE,119,Bacalar,Bacalar,Quintana Roo,40,Palenque Centro,Palenque,Chiapas
+550,ACAYUCAN - COATZACOALCOS,158,Acayucan,Acayucan,Veracruz,147,Coatzacoalcos,Coatzacoalcos,Veracruz
+558,PLAYA DEL CARMEN - PROGRESO,108,Playa del Carmen Turística,Playa del Carmen,Quintana Roo,296,Progreso,Progreso,Puebla
+569,XALAPA - LAS CHOAPAS,146,Xalapa CAXA,Xalapa Enríquez,Veracruz,173,Las Choapas,Las Choapas,Veracruz
+580,PLATÓN SÁNCHEZ - XALAPA,366,Platón Sánchez,Platón Sánchez,Veracruz,146,Xalapa CAXA,Xalapa Enríquez,Veracruz
+588,COATZACOALCOS - CDMX,147,Coatzacoalcos,Coatzacoalcos,Veracruz,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México
+599,MÉRIDA - VILLAHERMOSA,387,Mérida Terminal Única,Mérida Terminal Única,Yucatán,121,Villahermosa,Villahermosa,Tabasco
+609,MÉRIDA - COATEPEC,179,Mérida Term Caucel,Mérida,Yucatán,342,Coatepec,Coatepec,Veracruz
+617,JOSÉ CARDEL - CDMX,157,Chachalacas Alterna Cardel,José Cardel,Veracruz,203,Cárcel de Mujeres,Cárcel de Mujeres,Ciudad de México
+626,CANCÚN - BACALAR,100,Cancún,Cancún,Quintana Roo,119,Bacalar,Bacalar,Quintana Roo
+635,TUXPAN - CDMX,161,Tuxpan,Tuxpan,Veracruz,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México
+647,ORIZABA - SANTA CRUZ,151,Orizaba,Orizaba,Veracruz,371,Santa Cruz,Santa Cruz,Veracruz
+656,CÁRDENAS - ACAYUCAN,321,Cárdenas,Cárdenas,Tabasco,158,Acayucan,Acayucan,Veracruz
+664,NARANJOS - CÁRDENAS,359,Naranjos,Naranjos,Veracruz,321,Cárdenas,Cárdenas,Tabasco
+677,COATZACOALCOS - MÉRIDA,147,Coatzacoalcos,Coatzacoalcos,Veracruz,176,Mérida Centro Histórico,Mérida,Yucatán
+688,CDMX - TLACOTALPAN,1,México TAPO,México TAPO,Ciudad de México,377,Tlacotalpan,Tlacotalpan,Veracruz
+696,CDMX - CDMX,12,México Taxqueña,Ciudad de México,Ciudad de México,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México
+704,PUEBLA - NARANJOS,84,Puebla CAPU,Puebla,Puebla,359,Naranjos,Naranjos,Veracruz
+715,OAXACA - CDMX,62,Oaxaca,Oaxaca de Juárez,Oaxaca,205,Indios Verdes,Indios Verdes,Ciudad de México
+727,CHIQUILÁ - MÉRIDA,120,Chiquilá,Chiquilá,Quintana Roo,176,Mérida Centro Histórico,Mérida,Yucatán
+737,SALINA CRUZ - VILLAHERMOSA,69,Salina Cruz,Salina Cruz,Oaxaca,121,Villahermosa,Villahermosa,Tabasco
+749,CALPULALPAN - VERACRUZ,332,Calpulalpan,Calpulalpan,Tlaxcala,143,Veracruz,Veracruz,Veracruz
+758,CHETUMAL - MÉRIDA,117,Chetumal,Chetumal,Quintana Roo,177,Mérida Altabrisa,Mérida,Yucatán
+768,CDMX - HUATULCO,12,México Taxqueña,Ciudad de México,Ciudad de México,67,Huatulco,Santa María Huatulco,Oaxaca
+779,CANCÚN - TEHUACÁN,100,Cancún,Cancún,Quintana Roo,90,Tehuacán,Tehuacán,Puebla
+788,COSAMALOAPAN - PLAYA DEL CARMEN,163,Cosamaloapan,Cosamaloapan,Veracruz,109,Playa del Carmen Alterna,Playa del Carmen,Quintana Roo
+800,COATZACOALCOS - CDMX,147,Coatzacoalcos,Coatzacoalcos,Veracruz,12,México Taxqueña,Ciudad de México,Ciudad de México
+811,ACAYUCAN - CDMX,158,Acayucan,Acayucan,Veracruz,10,Central México Norte,Ciudad de México,Ciudad de México
+819,FRONTERA - CDMX,125,Frontera,Frontera,Tabasco,1,México TAPO,México TAPO,Ciudad de México
+828,CÁRDENAS - XALAPA,321,Cárdenas,Cárdenas,Tabasco,146,Xalapa CAXA,Xalapa Enríquez,Veracruz
+838,TUXTLA GUTIÉRREZ - TAPANATEPEC,29,Tuxtla Gutiérrez,Tuxtla Gutiérrez,Chiapas,81,Tapanatepec,Tapanatepec,Oaxaca
+846,CDMX - GUTIÉRREZ ZAMORA,10,Central México Norte,Ciudad de México,Ciudad de México,350,Gutiérrez Zamora,Gutiérrez Zamora,Veracruz
+854,VERACRUZ - SAN ANDRÉS TUXTLA,143,Veracruz,Veracruz,Veracruz,369,San Andrés Tuxtla,San Andrés Tuxtla,Veracruz
+864,CDMX - NARANJOS,10,Central México Norte,Ciudad de México,Ciudad de México,359,Naranjos,Naranjos,Veracruz
+874,XALAPA - CDMX,146,Xalapa CAXA,Xalapa Enríquez,Veracruz,202,Cuicuilco,Cuicuilco,Ciudad de México
+884,SAN ANDRÉS TUXTLA - PUEBLA,369,San Andrés Tuxtla,San Andrés Tuxtla,Veracruz,84,Puebla CAPU,Puebla,Puebla
+894,CDMX - TRES VALLES,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,379,Tres Valles,Tres Valles,Veracruz
+903,EMILIANO ZAPATA - MÉRIDA,131,Emiliano Zapata Tab.,Emiliano Zapata,Tabasco,176,Mérida Centro Histórico,Mérida,Yucatán
+912,PUEBLA - VILLAHERMOSA,86,Paseo Destino,Puebla,Puebla,121,Villahermosa,Villahermosa,Tabasco
+921,JUCHITÁN - SAN CRISTÓBAL,246,Juchitán de Zaragoza,Juchitán de Zaragoza,Oaxaca,35,San Cristóbal de las Casas,San Cristóbal de las Casas,Chiapas
+931,XALAPA - CHICONTEPEC,146,Xalapa CAXA,Xalapa Enríquez,Veracruz,165,Chicontepec,Chicontepec,Veracruz
+940,ORIZABA - CANCÚN,151,Orizaba,Orizaba,Veracruz,100,Cancún,Cancún,Quintana Roo
+948,VILLAHERMOSA - PLAYA DEL CARMEN,122,Villahermosa Intermedio,Villahermosa,Tabasco,109,Playa del Carmen Alterna,Playa del Carmen,Quintana Roo
+958,PACHUCA - OAXACA,53,Pachuca de Soto,Pachuca de Soto,Hidalgo,62,Oaxaca,Oaxaca de Juárez,Oaxaca
+969,TLALNEPANTLA - OAXACA,18,Tlalnepantla,Tlalnepantla,Estado de México,62,Oaxaca,Oaxaca de Juárez,Oaxaca
+977,OAXACA - MÉRIDA,62,Oaxaca,Oaxaca de Juárez,Oaxaca,176,Mérida Centro Histórico,Mérida,Yucatán
+986,PLAYA DEL CARMEN - ALVARADO,108,Playa del Carmen Turística,Playa del Carmen,Quintana Roo,336,Alvarado,Alvarado,Veracruz
+997,PUEBLA - MINATITLÁN,84,Puebla CAPU,Puebla,Puebla,160,Minatitlán Terminal Sur,Minatitlán,Veracruz
+1006,CÓRDOBA - SANTA CRUZ,150,Córdoba,Córdoba,Veracruz,371,Santa Cruz,Santa Cruz,Veracruz
+1014,CÓRDOBA - COSAMALOAPAN,150,Córdoba,Córdoba,Veracruz,163,Cosamaloapan,Cosamaloapan,Veracruz
+1024,HUATUSCO - CDMX,169,Huatusco,Huatusco,Veracruz,1,México TAPO,México TAPO,Ciudad de México
+1034,CAMPECHE - VILLAHERMOSA,22,Campeche,Campeche,Campeche,121,Villahermosa,Villahermosa,Tabasco
+1042,SALINA CRUZ - PUEBLA,69,Salina Cruz,Salina Cruz,Oaxaca,84,Puebla CAPU,Puebla,Puebla
+1051,PACHUCA - TUXPAN,53,Pachuca de Soto,Pachuca de Soto,Hidalgo,161,Tuxpan,Tuxpan,Veracruz
+1059,CANCÚN - PUERTO ESCONDIDO,100,Cancún,Cancún,Quintana Roo,252,Puerto Escondido,Puerto Escondido,Oaxaca
+1068,TENOSIQUE - CDMX,134,Tenosique,Tenosique de Pino Suárez,Tabasco,10,Central México Norte,Ciudad de México,Ciudad de México
+1083,CDMX - ZARAGOZA,203,Cárcel de Mujeres,Cárcel de Mujeres,Ciudad de México,309,Zaragoza,Zaragoza,Puebla
+1092,FORTÍN DE LAS FLORES - VERACRUZ,349,Fortín de las Flores,Fortín de las Flores,Veracruz,143,Veracruz,Veracruz,Veracruz
+1101,CDMX - CÓRDOBA,15,Santa Martha Acatitla,Ciudad de México,Ciudad de México,150,Córdoba,Córdoba,Veracruz
+1110,CDMX - BACALAR,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,119,Bacalar,Bacalar,Quintana Roo
+1119,PAPANTLA - REYNOSA,364,Papantla de Olarte,Papantla de Olarte,Veracruz,137,Reynosa,Reynosa,Tamaulipas
+1128,TIERRA BLANCA - PUEBLA,162,Tierra Blanca,Tierra Blanca,Veracruz,84,Puebla CAPU,Puebla,Puebla
+1138,SABANCUY - MÉRIDA,184,Sabancuy,Sabancuy,Campeche,176,Mérida Centro Histórico,Mérida,Yucatán
+1148,CDMX - ÁNGEL R. CABADA,1,México TAPO,México TAPO,Ciudad de México,337,Ángel R. Cabada,Ángel R. Cabada,Veracruz
+1158,VERACRUZ - SANTA CRUZ,143,Veracruz,Veracruz,Veracruz,371,Santa Cruz,Santa Cruz,Veracruz
+1168,ACAYUCAN - TLALNEPANTLA,158,Acayucan,Acayucan,Veracruz,18,Tlalnepantla,Tlalnepantla,Estado de México
+1179,CDMX - CIUDAD DE TLATLAUQUITEPEC,1,México TAPO,México TAPO,Ciudad de México,92,Tlatlauquitepec,Ciudad de Tlatlauquitepec,Puebla
+1187,OAXACA - JÁLTIPAN DE MORELOS,62,Oaxaca,Oaxaca de Juárez,Oaxaca,354,Jáltipan de Morelos,Jáltipan de Morelos,Veracruz
+1195,XALAPA - PLAYA DEL CARMEN,146,Xalapa CAXA,Xalapa Enríquez,Veracruz,108,Playa del Carmen Turística,Playa del Carmen,Quintana Roo
+1205,ORIZABA - NOCHIXTLÁN,151,Orizaba,Orizaba,Veracruz,66,Nochixtlán,Nochixtlán,Oaxaca
+1213,CANCÚN - CAMPECHE,100,Cancún,Cancún,Quintana Roo,22,Campeche,Campeche,Campeche
+1221,CDMX - TECOLUTLA,10,Central México Norte,Ciudad de México,Ciudad de México,167,Tecolutla,Tecolutla,Veracruz
+1231,JUCHITÁN - CÁRDENAS,246,Juchitán de Zaragoza,Juchitán de Zaragoza,Oaxaca,321,Cárdenas,Cárdenas,Tabasco
+1240,TENOSIQUE - VILLAHERMOSA,134,Tenosique,Tenosique de Pino Suárez,Tabasco,122,Villahermosa Intermedio,Villahermosa,Tabasco
+1250,SAN ANDRÉS TUXTLA - ALVARADO,369,San Andrés Tuxtla,San Andrés Tuxtla,Veracruz,336,Alvarado,Alvarado,Veracruz
+1258,MATAMOROS - MARTÍNEZ DE LA TORRE,327,Matamoros,Matamoros,Tamaulipas,357,Martínez de la Torre,Martínez de la Torre,Veracruz
+1268,CDMX - EMILIANO ZAPATA,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,131,Emiliano Zapata Tab.,Emiliano Zapata,Tabasco
+1278,TUXTEPEC - CDMX,274,Tuxtepec,Tuxtepec,Oaxaca,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México
+1287,XPUJIL - VERACRUZ,185,Xpujil,Xpujil,Campeche,143,Veracruz,Veracruz,Veracruz
+1299,HUIXTLA - PUEBLA,191,Huixtla,Huixtla,Chiapas,84,Puebla CAPU,Puebla,Puebla
+1309,MATÍAS ROMERO - PLAYA DEL CARMEN,250,Matías Romero,Matías Romero,Oaxaca,108,Playa del Carmen Turística,Playa del Carmen,Quintana Roo
+1319,COATZACOALCOS - CDMX,147,Coatzacoalcos,Coatzacoalcos,Veracruz,3,México TAPO Lujo,México TAPO,Ciudad de México
+1328,PALENQUE - CDMX,39,Palenque,Palenque,Chiapas,1,México TAPO,México TAPO,Ciudad de México
+1338,TONALÁ - CDMX,200,Tonalá,Tonalá,Chiapas,1,México TAPO,México TAPO,Ciudad de México
+1346,PUERTO ESCONDIDO - CDMX,252,Puerto Escondido,Puerto Escondido,Oaxaca,10,Central México Norte,Ciudad de México,Ciudad de México
+1357,TUXTLA GUTIÉRREZ - CHIAPA DE CORZO,29,Tuxtla Gutiérrez,Tuxtla Gutiérrez,Chiapas,33,Chiapa de Corzo,Chiapa de Corzo,Chiapas
+1366,CÓRDOBA - NOCHIXTLÁN,150,Córdoba,Córdoba,Veracruz,66,Nochixtlán,Nochixtlán,Oaxaca
+1376,TECAMACHALCO - CDMX,302,Tecamachalco,Tecamachalco,Puebla,1,México TAPO,México TAPO,Ciudad de México
+1388,CÁRDENAS - MÉRIDA,321,Cárdenas,Cárdenas,Tabasco,179,Mérida Term Caucel,Mérida,Yucatán
+1396,BALANCÁN - PLAYA DEL CARMEN,320,Balancán,Balancán,Tabasco,108,Playa del Carmen Turística,Playa del Carmen,Quintana Roo
+1406,VERACRUZ - ALVARADO,143,Veracruz,Veracruz,Veracruz,336,Alvarado,Alvarado,Veracruz
+1418,PAPANTLA - XALAPA,364,Papantla de Olarte,Papantla de Olarte,Veracruz,146,Xalapa CAXA,Xalapa Enríquez,Veracruz
+1429,POZA RICA - VERACRUZ,152,Poza Rica,Poza Rica,Veracruz,143,Veracruz,Veracruz,Veracruz
+1438,TEHUANTEPEC - CÁRDENAS,269,Tehuantepec,Tehuantepec,Oaxaca,321,Cárdenas,Cárdenas,Tabasco
+1446,SANTO DOMINGO INGENIO - CDMX,267,Santo Domingo Ingenio,Santo Domingo Ingenio,Oaxaca,10,Central México Norte,Ciudad de México,Ciudad de México
+1454,PALENQUE - MÉRIDA,39,Palenque,Palenque,Chiapas,387,Mérida Terminal Única,Mérida Terminal Única,Yucatán
+1462,CDMX - SAN ANDRÉS TUXTLA,1,México TAPO,México TAPO,Ciudad de México,369,San Andrés Tuxtla,San Andrés Tuxtla,Veracruz
+1472,PLAZA KUKULCÁN - MÉRIDA,317,Plaza Kukulcán,Plaza Kukulcán,Quintana Roo,176,Mérida Centro Histórico,Mérida,Yucatán
+1481,VERACRUZ - TRES VALLES,143,Veracruz,Veracruz,Veracruz,379,Tres Valles,Tres Valles,Veracruz
+1490,PACHUCA - TLALNEPANTLA,53,Pachuca de Soto,Pachuca de Soto,Hidalgo,18,Tlalnepantla,Tlalnepantla,Estado de México
+1499,TECAMACHALCO - TEHUACÁN,302,Tecamachalco,Tecamachalco,Puebla,90,Tehuacán,Tehuacán,Puebla
+1509,OAXACA - VILLAHERMOSA,64,Oaxaca AU Santa Rosa,Oaxaca de Juárez,Oaxaca,121,Villahermosa,Villahermosa,Tabasco
+1519,CDMX - SANTA CRUZ,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,371,Santa Cruz,Santa Cruz,Veracruz
+1527,JUCHITÁN - TUXTEPEC,246,Juchitán de Zaragoza,Juchitán de Zaragoza,Oaxaca,274,Tuxtepec,Tuxtepec,Oaxaca
+1536,CAMPECHE - PLAYA DEL CARMEN,22,Campeche,Campeche,Campeche,108,Playa del Carmen Turística,Playa del Carmen,Quintana Roo
+1547,MÉRIDA - XALAPA,177,Mérida Altabrisa,Mérida,Yucatán,146,Xalapa CAXA,Xalapa Enríquez,Veracruz
+1555,CHETUMAL - TAPACHULA,117,Chetumal,Chetumal,Quintana Roo,36,Tapachula ADO,Tapachula de Córdova y Ordóñez,Chiapas
+1566,MINATITLÁN - TONALÁ,159,Minatitlán,Minatitlán,Veracruz,200,Tonalá,Tonalá,Chiapas
+1575,ORIZABA - SAN ANDRÉS TUXTLA,151,Orizaba,Orizaba,Veracruz,369,San Andrés Tuxtla,San Andrés Tuxtla,Veracruz
+1583,OAXACA - TIERRA BLANCA,62,Oaxaca,Oaxaca de Juárez,Oaxaca,162,Tierra Blanca,Tierra Blanca,Veracruz
+1593,CDMX - MACUSPANA,10,Central México Norte,Ciudad de México,Ciudad de México,325,Macuspana,Macuspana,Tabasco
+1606,OAXACA - TAPANATEPEC,65,Oaxaca Periférico,Oaxaca de Juárez,Oaxaca,81,Tapanatepec,Tapanatepec,Oaxaca
+1616,AGUA DULCE - CDMX,334,Agua Dulce,Agua Dulce,Veracruz,1,México TAPO,México TAPO,Ciudad de México
+1625,COATZACOALCOS - ESCÁRCEGA,147,Coatzacoalcos,Coatzacoalcos,Veracruz,27,Escárcega,Escárcega,Campeche
+1634,JUCHITÁN - CANCÚN,246,Juchitán de Zaragoza,Juchitán de Zaragoza,Oaxaca,100,Cancún,Cancún,Quintana Roo
+1643,OAXACA - ACAYUCAN,62,Oaxaca,Oaxaca de Juárez,Oaxaca,158,Acayucan,Acayucan,Veracruz
+1651,TECOLUTLA - XALAPA,168,Costa Esmeralda,Tecolutla,Veracruz,146,Xalapa CAXA,Xalapa Enríquez,Veracruz
+1661,TULUM - VALLADOLID,112,Tulum,Tulum,Quintana Roo,394,Valladolid,Valladolid,Yucatán
+1673,PLAYA DEL CARMEN - VALLADOLID,109,Playa del Carmen Alterna,Playa del Carmen,Quintana Roo,394,Valladolid,Valladolid,Yucatán
+1682,CDMX - SANTIAGO TUXTLA,1,México TAPO,México TAPO,Ciudad de México,372,Santiago Tuxtla,Santiago Tuxtla,Veracruz
+1691,BACALAR - COMALCALCO,119,Bacalar,Bacalar,Quintana Roo,126,Comalcalco,Comalcalco,Tabasco
+1701,CHOLULA - CDMX,285,Cholula,Cholula,Puebla,1,México TAPO,México TAPO,Ciudad de México
+1711,COSAMALOAPAN - SANTA CRUZ,163,Cosamaloapan,Cosamaloapan,Veracruz,371,Santa Cruz,Santa Cruz,Veracruz
+1720,TUXTEPEC - CDMX,274,Tuxtepec,Tuxtepec,Oaxaca,10,Central México Norte,Ciudad de México,Ciudad de México
+1731,LAGUNAS - CDMX,82,Lagunas,Lagunas,Oaxaca,10,Central México Norte,Ciudad de México,Ciudad de México
+1741,TIERRA BLANCA - ORIZABA,162,Tierra Blanca,Tierra Blanca,Veracruz,151,Orizaba,Orizaba,Veracruz
+1751,CHETUMAL - TENOSIQUE,117,Chetumal,Chetumal,Quintana Roo,134,Tenosique,Tenosique de Pino Suárez,Tabasco
+1762,VILLAHERMOSA - ÁNGEL R. CABADA,121,Villahermosa,Villahermosa,Tabasco,337,Ángel R. Cabada,Ángel R. Cabada,Veracruz
+1773,TULUM - PLAYA DEL CARMEN,114,Tulum Zona Arqueológica,Tulum,Quintana Roo,108,Playa del Carmen Turística,Playa del Carmen,Quintana Roo
+1782,CÓRDOBA - ESCÁRCEGA,150,Córdoba,Córdoba,Veracruz,27,Escárcega,Escárcega,Campeche
+1790,TIERRA BLANCA - CDMX,162,Tierra Blanca,Tierra Blanca,Veracruz,1,México TAPO,México TAPO,Ciudad de México
+1798,OAXACA - MÉRIDA,62,Oaxaca,Oaxaca de Juárez,Oaxaca,387,Mérida Terminal Única,Mérida Terminal Única,Yucatán
+1809,CDMX - TAMPICO,1,México TAPO,México TAPO,Ciudad de México,135,Tampico,Tampico,Tamaulipas
+1821,CIUDAD DEL CARMEN - TAMPICO,24,Ciudad del Carmen,Ciudad del Carmen,Campeche,135,Tampico,Tampico,Tamaulipas
+1829,VERACRUZ - CIUDAD DEL CARMEN,144,Veracruz Norte,Veracruz,Veracruz,24,Ciudad del Carmen,Ciudad del Carmen,Campeche
+1838,VILLAHERMOSA - MÉRIDA,121,Villahermosa,Villahermosa,Tabasco,386,Mérida Periférico,Mérida Periférico,Yucatán
+1851,TUXTLA GUTIÉRREZ - NANCHITAL,29,Tuxtla Gutiérrez,Tuxtla Gutiérrez,Chiapas,170,Nanchital,Nanchital de Lázaro Cárdenas del Río,Veracruz
+1860,COMITÁN - CANCÚN,189,Comitán de Domínguez,Comitán de Domínguez,Chiapas,100,Cancún,Cancún,Quintana Roo
+1870,XALAPA - ACAYUCAN,146,Xalapa CAXA,Xalapa Enríquez,Veracruz,158,Acayucan,Acayucan,Veracruz
+1880,CIUDAD IXTEPEC - CDMX,240,Ciudad Ixtepec,Ciudad Ixtepec,Oaxaca,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México
+1889,VEGA DE ALATORRE - XALAPA,380,Vega de Alatorre,Vega de Alatorre,Veracruz,146,Xalapa CAXA,Xalapa Enríquez,Veracruz
+1899,CIUDAD DEL CARMEN - MATÍAS ROMERO,24,Ciudad del Carmen,Ciudad del Carmen,Campeche,250,Matías Romero,Matías Romero,Oaxaca
+1908,CÁRDENAS - COATZACOALCOS,321,Cárdenas,Cárdenas,Tabasco,147,Coatzacoalcos,Coatzacoalcos,Veracruz
+1917,CIUDAD DEL CARMEN - AGUA DULCE,24,Ciudad del Carmen,Ciudad del Carmen,Campeche,334,Agua Dulce,Agua Dulce,Veracruz
+1928,ARRIAGA - PLAYA DEL CARMEN,186,Arriaga,Arriaga,Chiapas,108,Playa del Carmen Turística,Playa del Carmen,Quintana Roo
+1939,CDMX - CERRO AZUL,10,Central México Norte,Ciudad de México,Ciudad de México,340,Cerro Azul,Cerro Azul,Veracruz
+1947,CDMX - COSAMALOAPAN,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,163,Cosamaloapan,Cosamaloapan,Veracruz
+1956,CÓRDOBA - TUXPAN,150,Córdoba,Córdoba,Veracruz,161,Tuxpan,Tuxpan,Veracruz
+1967,EMILIANO ZAPATA - CANCÚN,131,Emiliano Zapata Tab.,Emiliano Zapata,Tabasco,100,Cancún,Cancún,Quintana Roo
+1976,JOACHÍN - VERACRUZ,351,Joachín,Joachín,Veracruz,143,Veracruz,Veracruz,Veracruz
+1984,CIUDAD DEL CARMEN - ORIZABA,24,Ciudad del Carmen,Ciudad del Carmen,Campeche,151,Orizaba,Orizaba,Veracruz
+1993,CÁRDENAS - ALVARADO,321,Cárdenas,Cárdenas,Tabasco,336,Alvarado,Alvarado,Veracruz
+2001,HUATULCO - SAN CRISTÓBAL,67,Huatulco,Santa María Huatulco,Oaxaca,35,San Cristóbal de las Casas,San Cristóbal de las Casas,Chiapas
+2009,CÓRDOBA - CATEMACO,150,Córdoba,Córdoba,Veracruz,339,Catemaco,Catemaco,Veracruz
+2018,TLALNEPANTLA - CÓRDOBA,18,Tlalnepantla,Tlalnepantla,Estado de México,150,Córdoba,Córdoba,Veracruz
+2029,CDMX - HUATULCO,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,67,Huatulco,Santa María Huatulco,Oaxaca
+2041,PACHUCA - TECOLUTLA,53,Pachuca de Soto,Pachuca de Soto,Hidalgo,167,Tecolutla,Tecolutla,Veracruz
+2051,CDMX - CDMX,13,Politécnico,Ciudad de México,Ciudad de México,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México
+2059,CIUDAD DEL CARMEN - CÁRDENAS,24,Ciudad del Carmen,Ciudad del Carmen,Campeche,321,Cárdenas,Cárdenas,Tabasco
+2067,JUAN RODRÍGUEZ CLARA - COATZACOALCOS,353,Juan Rodríguez Clara,Juan Rodríguez Clara,Veracruz,147,Coatzacoalcos,Coatzacoalcos,Veracruz
+2077,CDMX - TUXTEPEC,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,274,Tuxtepec,Tuxtepec,Oaxaca
+2087,TANTOYUCA - JOSÉ CARDEL,374,Tantoyuca,Tantoyuca,Veracruz,156,José Cardel,José Cardel,Veracruz
+2099,XALAPA - MÉRIDA,146,Xalapa CAXA,Xalapa Enríquez,Veracruz,177,Mérida Altabrisa,Mérida,Yucatán
+2110,NARANJOS - PUEBLA,359,Naranjos,Naranjos,Veracruz,84,Puebla CAPU,Puebla,Puebla
+2120,JOSÉ CARDEL - TANTOYUCA,156,José Cardel,José Cardel,Veracruz,374,Tantoyuca,Tantoyuca,Veracruz
+2132,COATZACOALCOS - CÓRDOBA,147,Coatzacoalcos,Coatzacoalcos,Veracruz,150,Córdoba,Córdoba,Veracruz
+2141,CHETUMAL - MATÍAS ROMERO,117,Chetumal,Chetumal,Quintana Roo,250,Matías Romero,Matías Romero,Oaxaca
+2152,TAMPICO - POZA RICA,136,Tampico Alterna Norte,Tampico,Tamaulipas,152,Poza Rica,Poza Rica,Veracruz
+2160,TEOTITLÁN DE FLORES MAGÓN - CDMX,79,Teotitlán de Flores Magón,Teotitlán de Flores Magón,Oaxaca,1,México TAPO,México TAPO,Ciudad de México
+2169,CDMX - TULUM,1,México TAPO,México TAPO,Ciudad de México,112,Tulum,Tulum,Quintana Roo
+2178,TUXTEPEC - CDMX,274,Tuxtepec,Tuxtepec,Oaxaca,15,Santa Martha Acatitla,Ciudad de México,Ciudad de México
+2186,COSOLEACAQUE - VERACRUZ,345,Cosoleacaque,Cosoleacaque,Veracruz,143,Veracruz,Veracruz,Veracruz
+2195,POZA RICA - TEZIUTLÁN,152,Poza Rica,Poza Rica,Veracruz,88,Teziutlán,Teziutlán,Puebla
+2207,MATAMOROS - GUTIÉRREZ ZAMORA,327,Matamoros,Matamoros,Tamaulipas,350,Gutiérrez Zamora,Gutiérrez Zamora,Veracruz
+2219,OAXACA - TONALÁ,62,Oaxaca,Oaxaca de Juárez,Oaxaca,200,Tonalá,Tonalá,Chiapas
+2227,MÉRIDA - CANCÚN,387,Mérida Terminal Única,Mérida Terminal Única,Yucatán,100,Cancún,Cancún,Quintana Roo
+2239,MÉRIDA - VILLAHERMOSA,178,Mérida Terminal Paseo 60,Mérida,Yucatán,121,Villahermosa,Villahermosa,Tabasco
+2247,GUTIÉRREZ ZAMORA - VERACRUZ,350,Gutiérrez Zamora,Gutiérrez Zamora,Veracruz,143,Veracruz,Veracruz,Veracruz
+2256,HUIMANGUILLO - PLAYA DEL CARMEN,322,Huimanguillo,Huimanguillo,Tabasco,109,Playa del Carmen Alterna,Playa del Carmen,Quintana Roo
+2265,REYNOSA - TIHUATLÁN,137,Reynosa,Reynosa,Tamaulipas,376,Tihuatlán,Tihuatlán,Veracruz
+2273,ÁLAMO - CDMX,384,Álamo,Álamo,Veracruz,10,Central México Norte,Ciudad de México,Ciudad de México
+2283,VERACRUZ - MÉRIDA,143,Veracruz,Veracruz,Veracruz,177,Mérida Altabrisa,Mérida,Yucatán
+2291,CHAMPOTÓN - TUXTLA GUTIÉRREZ,182,Champotón,Champotón,Campeche,29,Tuxtla Gutiérrez,Tuxtla Gutiérrez,Chiapas
+2304,REYNOSA - XALAPA,137,Reynosa,Reynosa,Tamaulipas,146,Xalapa CAXA,Xalapa Enríquez,Veracruz
+2313,VERACRUZ - TUXTEPEC,143,Veracruz,Veracruz,Veracruz,274,Tuxtepec,Tuxtepec,Oaxaca
+2326,APIZACO - PEROTE,331,Apizaco,Apizaco,Tlaxcala,155,Perote,Perote,Veracruz
+2340,CANCÚN - VILLAHERMOSA,100,Cancún,Cancún,Quintana Roo,121,Villahermosa,Villahermosa,Tabasco
+2350,PUEBLA - MÉRIDA,86,Paseo Destino,Puebla,Puebla,176,Mérida Centro Histórico,Mérida,Yucatán
+2360,SAN CRISTÓBAL - CHIAPA DE CORZO,35,San Cristóbal de las Casas,San Cristóbal de las Casas,Chiapas,33,Chiapa de Corzo,Chiapa de Corzo,Chiapas
+2370,CDMX - PIJIJIAPAN,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,197,Pijijiapan,Pijijiapan,Chiapas
+2383,CIUDAD DEL CARMEN - MÉRIDA,25,Plaza Isla de Tris,Ciudad del Carmen,Campeche,176,Mérida Centro Histórico,Mérida,Yucatán
+2394,PLAYA DEL CARMEN - TIZIMÍN,108,Playa del Carmen Turística,Playa del Carmen,Quintana Roo,392,Tizimín,Tizimín,Yucatán
+2405,CDMX - PUERTO ESCONDIDO,10,Central México Norte,Ciudad de México,Ciudad de México,252,Puerto Escondido,Puerto Escondido,Oaxaca
+2415,COSAMALOAPAN - CHETUMAL,163,Cosamaloapan,Cosamaloapan,Veracruz,117,Chetumal,Chetumal,Quintana Roo
+2424,VILLA LÁZARO CÁRDENAS - CANCÚN,98,Villa Lázaro Cárdenas La Uno,Villa Lázaro Cárdenas,Puebla,100,Cancún,Cancún,Quintana Roo
+2434,TUXTLA GUTIÉRREZ - VERACRUZ,29,Tuxtla Gutiérrez,Tuxtla Gutiérrez,Chiapas,143,Veracruz,Veracruz,Veracruz
+2442,LERDO DE TEJADA - CHETUMAL,166,Lerdo de Tejada,Lerdo de Tejada,Veracruz,117,Chetumal,Chetumal,Quintana Roo
+2452,CIUDAD DEL CARMEN - VALLADOLID,24,Ciudad del Carmen,Ciudad del Carmen,Campeche,394,Valladolid,Valladolid,Yucatán
+2463,PARAÍSO - COATZACOALCOS,129,Paraíso,Paraíso,Tabasco,147,Coatzacoalcos,Coatzacoalcos,Veracruz
+2472,POZA RICA - CDMX,152,Poza Rica,Poza Rica,Veracruz,1,México TAPO,México TAPO,Ciudad de México
+2481,CHOLULA - CDMX,285,Cholula,Cholula,Puebla,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México
+2490,PUEBLA - COMALCALCO,86,Paseo Destino,Puebla,Puebla,126,Comalcalco,Comalcalco,Tabasco
+2500,POZA RICA - NARANJOS,152,Poza Rica,Poza Rica,Veracruz,359,Naranjos,Naranjos,Veracruz
+2508,SANTA CRUZ - ORIZABA,371,Santa Cruz,Santa Cruz,Veracruz,151,Orizaba,Orizaba,Veracruz
+2519,TAMPICO - GUTIÉRREZ ZAMORA,135,Tampico,Tampico,Tamaulipas,350,Gutiérrez Zamora,Gutiérrez Zamora,Veracruz
+2532,CÓRDOBA - VILLA AZUETA,150,Córdoba,Córdoba,Veracruz,381,Villa Azueta,Villa Azueta,Veracruz
+2541,ORIENTAL - PEROTE,294,Oriental,Oriental,Puebla,155,Perote,Perote,Veracruz
+2550,XALAPA - CATEMACO,146,Xalapa CAXA,Xalapa Enríquez,Veracruz,339,Catemaco,Catemaco,Veracruz
+2558,ESCÁRCEGA - PALENQUE,27,Escárcega,Escárcega,Campeche,39,Palenque,Palenque,Chiapas
+2569,FORTÍN DE LAS FLORES - CDMX,349,Fortín de las Flores,Fortín de las Flores,Veracruz,10,Central México Norte,Ciudad de México,Ciudad de México
+2580,OAXACA - CDMX,65,Oaxaca Periférico,Oaxaca de Juárez,Oaxaca,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México
+2592,MINATITLÁN - LAS CHOAPAS,159,Minatitlán,Minatitlán,Veracruz,173,Las Choapas,Las Choapas,Veracruz
+2603,HUIXTLA - TAPACHULA,191,Huixtla,Huixtla,Chiapas,36,Tapachula ADO,Tapachula de Córdova y Ordóñez,Chiapas
+2612,COATZACOALCOS - PACHUCA,147,Coatzacoalcos,Coatzacoalcos,Veracruz,56,Villas de Pachuca,Pachuca de Soto,Hidalgo
+2623,CDMX - CÓRDOBA,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,150,Córdoba,Córdoba,Veracruz
+2634,MINATITLÁN - SANTO DOMINGO INGENIO,159,Minatitlán,Minatitlán,Veracruz,267,Santo Domingo Ingenio,Santo Domingo Ingenio,Oaxaca
+2643,VERACRUZ - TEHUANTEPEC,143,Veracruz,Veracruz,Veracruz,269,Tehuantepec,Tehuantepec,Oaxaca
+2653,POZA RICA - TONALÁ,152,Poza Rica,Poza Rica,Veracruz,200,Tonalá,Tonalá,Chiapas
+2663,CÓRDOBA - CÁRDENAS,150,Córdoba,Córdoba,Veracruz,321,Cárdenas,Cárdenas,Tabasco
+2674,PACHUCA - HUAMANTLA,53,Pachuca de Soto,Pachuca de Soto,Hidalgo,333,Huamantla,Huamantla,Tlaxcala
+2684,VALLADOLID - MÉRIDA,394,Valladolid,Valladolid,Yucatán,178,Mérida Terminal Paseo 60,Mérida,Yucatán
+2697,COATZACOALCOS - JOSÉ CARDEL,147,Coatzacoalcos,Coatzacoalcos,Veracruz,156,José Cardel,José Cardel,Veracruz
+2707,APIZACO - TUXTLA GUTIÉRREZ,331,Apizaco,Apizaco,Tlaxcala,29,Tuxtla Gutiérrez,Tuxtla Gutiérrez,Chiapas
+2716,VERACRUZ - CÁRDENAS,143,Veracruz,Veracruz,Veracruz,321,Cárdenas,Cárdenas,Tabasco
+2725,COATZACOALCOS - PARAÍSO,147,Coatzacoalcos,Coatzacoalcos,Veracruz,129,Paraíso,Paraíso,Tabasco
+2734,JUCHITÁN - CDMX,246,Juchitán de Zaragoza,Juchitán de Zaragoza,Oaxaca,3,México TAPO Lujo,México TAPO,Ciudad de México
+2744,COATZACOALCOS - MÉRIDA,147,Coatzacoalcos,Coatzacoalcos,Veracruz,387,Mérida Terminal Única,Mérida Terminal Única,Yucatán
+2753,CÓRDOBA - LOMA BONITA,150,Córdoba,Córdoba,Veracruz,248,Loma Bonita,Loma Bonita,Oaxaca
+2762,CÓRDOBA - ÁNGEL R. CABADA,150,Córdoba,Córdoba,Veracruz,337,Ángel R. Cabada,Ángel R. Cabada,Veracruz
+2771,OAXACA - SALINA CRUZ,64,Oaxaca AU Santa Rosa,Oaxaca de Juárez,Oaxaca,69,Salina Cruz,Salina Cruz,Oaxaca
+2781,ORIZABA - MINATITLÁN,151,Orizaba,Orizaba,Veracruz,159,Minatitlán,Minatitlán,Veracruz
+2793,VILLAHERMOSA - MÉRIDA,121,Villahermosa,Villahermosa,Tabasco,177,Mérida Altabrisa,Mérida,Yucatán
+2801,TLALNEPANTLA - CÁRDENAS,18,Tlalnepantla,Tlalnepantla,Estado de México,321,Cárdenas,Cárdenas,Tabasco
+2810,PACHUCA - APIZACO,53,Pachuca de Soto,Pachuca de Soto,Hidalgo,331,Apizaco,Apizaco,Tlaxcala
+2821,CDMX - TECAMACHALCO,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,302,Tecamachalco,Tecamachalco,Puebla
+2829,TULUM - PLAYA DEL CARMEN,115,Xel-Há,Tulum,Quintana Roo,108,Playa del Carmen Turística,Playa del Carmen,Quintana Roo
+2838,VERACRUZ - LERDO DE TEJADA,143,Veracruz,Veracruz,Veracruz,166,Lerdo de Tejada,Lerdo de Tejada,Veracruz
+2851,PALENQUE - BACALAR,39,Palenque,Palenque,Chiapas,119,Bacalar,Bacalar,Quintana Roo
+2864,TLALNEPANTLA - VERACRUZ,18,Tlalnepantla,Tlalnepantla,Estado de México,143,Veracruz,Veracruz,Veracruz
+2875,CDMX - CDMX,9,Balbuena,Ciudad de México,Ciudad de México,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México
+2885,APIZACO - PACHUCA,331,Apizaco,Apizaco,Tlaxcala,53,Pachuca de Soto,Pachuca de Soto,Hidalgo
+2896,CDMX - VERACRUZ,13,Politécnico,Ciudad de México,Ciudad de México,144,Veracruz Norte,Veracruz,Veracruz
+2907,HUIMANGUILLO - PLAYA DEL CARMEN,322,Huimanguillo,Huimanguillo,Tabasco,108,Playa del Carmen Turística,Playa del Carmen,Quintana Roo
+2916,COMALCALCO - COATZACOALCOS,126,Comalcalco,Comalcalco,Tabasco,147,Coatzacoalcos,Coatzacoalcos,Veracruz
+2926,TULUM - ACAYUCAN,112,Tulum,Tulum,Quintana Roo,158,Acayucan,Acayucan,Veracruz
+2935,FELIPE CARRILLO PUERTO - VILLAHERMOSA,311,Felipe Carrillo Puerto,Felipe Carrillo Puerto,Quintana Roo,121,Villahermosa,Villahermosa,Tabasco
+2944,CDMX - PUEBLA,12,México Taxqueña,Ciudad de México,Ciudad de México,84,Puebla CAPU,Puebla,Puebla
+2956,PLAYA DEL CARMEN - ISLA,108,Playa del Carmen Turística,Playa del Carmen,Quintana Roo,175,Isla,Isla,Veracruz
+2964,COATZACOALCOS - SANTO DOMINGO ZANATEPEC,147,Coatzacoalcos,Coatzacoalcos,Veracruz,80,Santo Domingo Zanatepec,Santo Domingo Zanatepec,Oaxaca
+2972,XALAPA - PACHUCA,146,Xalapa CAXA,Xalapa Enríquez,Veracruz,53,Pachuca de Soto,Pachuca de Soto,Hidalgo
+2981,SALINA CRUZ - COMALCALCO,69,Salina Cruz,Salina Cruz,Oaxaca,126,Comalcalco,Comalcalco,Tabasco
+2989,ACAYUCAN - CÁRDENAS,158,Acayucan,Acayucan,Veracruz,321,Cárdenas,Cárdenas,Tabasco
+2997,XALAPA - VERACRUZ,146,Xalapa CAXA,Xalapa Enríquez,Veracruz,144,Veracruz Norte,Veracruz,Veracruz
+3008,CANCÚN - FRONTERA,100,Cancún,Cancún,Quintana Roo,125,Frontera,Frontera,Tabasco
+3019,VILLAHERMOSA - ISLA,121,Villahermosa,Villahermosa,Tabasco,175,Isla,Isla,Veracruz
+3029,PAPANTLA - ACAYUCAN,364,Papantla de Olarte,Papantla de Olarte,Veracruz,158,Acayucan,Acayucan,Veracruz
+3040,VILLAHERMOSA - CERRO AZUL,121,Villahermosa,Villahermosa,Tabasco,340,Cerro Azul,Cerro Azul,Veracruz
+3049,CDMX - TRES VALLES,1,México TAPO,México TAPO,Ciudad de México,379,Tres Valles,Tres Valles,Veracruz
+3062,CAMPECHE - SABANCUY,22,Campeche,Campeche,Campeche,184,Sabancuy,Sabancuy,Campeche
+3071,TLACOLULA DE MATAMOROS - TEHUANTEPEC,272,Tlacolula de Matamoros,Tlacolula de Matamoros,Oaxaca,269,Tehuantepec,Tehuantepec,Oaxaca
+3079,JOSÉ CARDEL - IXTAPALUCA,156,José Cardel,José Cardel,Veracruz,21,Terminal Ixtapaluca,Ixtapaluca,Estado de México
+3089,MISANTLA - CDMX,358,Misantla,Misantla,Veracruz,1,México TAPO,México TAPO,Ciudad de México
+3097,POZA RICA - XALAPA,153,Poza Rica Alterna Centro,Poza Rica,Veracruz,146,Xalapa CAXA,Xalapa Enríquez,Veracruz
+3108,JONUTA - VILLAHERMOSA,323,Jonuta,Jonuta,Tabasco,121,Villahermosa,Villahermosa,Tabasco
+3117,CDMX - PEROTE,15,Santa Martha Acatitla,Ciudad de México,Ciudad de México,155,Perote,Perote,Veracruz
+3125,MÉRIDA - CHIQUILÁ,179,Mérida Term Caucel,Mérida,Yucatán,120,Chiquilá,Chiquilá,Quintana Roo
+3135,TIZIMÍN - VALLADOLID,392,Tizimín,Tizimín,Yucatán,394,Valladolid,Valladolid,Yucatán
+3144,ACAYUCAN - LOMA BONITA,158,Acayucan,Acayucan,Veracruz,248,Loma Bonita,Loma Bonita,Oaxaca
+3152,GUTIÉRREZ ZAMORA - NARANJOS,350,Gutiérrez Zamora,Gutiérrez Zamora,Veracruz,359,Naranjos,Naranjos,Veracruz
+3161,HUATUSCO - OAXACA,169,Huatusco,Huatusco,Veracruz,62,Oaxaca,Oaxaca de Juárez,Oaxaca
+3172,TECAMACHALCO - VERACRUZ,302,Tecamachalco,Tecamachalco,Puebla,143,Veracruz,Veracruz,Veracruz
+3181,TIERRA BLANCA - TUXTEPEC,162,Tierra Blanca,Tierra Blanca,Veracruz,274,Tuxtepec,Tuxtepec,Oaxaca
+3190,GUTIÉRREZ ZAMORA - TUXPAN,350,Gutiérrez Zamora,Gutiérrez Zamora,Veracruz,161,Tuxpan,Tuxpan,Veracruz
+3201,ORIZABA - CIUDAD DEL CARMEN,151,Orizaba,Orizaba,Veracruz,24,Ciudad del Carmen,Ciudad del Carmen,Campeche
+3210,TUXPAN - NARANJOS,161,Tuxpan,Tuxpan,Veracruz,359,Naranjos,Naranjos,Veracruz
+3221,CIUDAD DEL CARMEN - TIERRA BLANCA,24,Ciudad del Carmen,Ciudad del Carmen,Campeche,162,Tierra Blanca,Tierra Blanca,Veracruz
+3229,COSAMALOAPAN - XALAPA,163,Cosamaloapan,Cosamaloapan,Veracruz,146,Xalapa CAXA,Xalapa Enríquez,Veracruz
+3240,CDMX - CINTALAPA,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,187,Cintalapa,Cintalapa,Chiapas
+3252,MARTÍNEZ DE LA TORRE - TEZIUTLÁN,357,Martínez de la Torre,Martínez de la Torre,Veracruz,88,Teziutlán,Teziutlán,Puebla
+3261,JOSÉ CARDEL - TUXTEPEC,156,José Cardel,José Cardel,Veracruz,274,Tuxtepec,Tuxtepec,Oaxaca
+3272,TLALNEPANTLA - TUXPAN,18,Tlalnepantla,Tlalnepantla,Estado de México,161,Tuxpan,Tuxpan,Veracruz
+3282,SAN ANDRÉS TUXTLA - CÁRDENAS,369,San Andrés Tuxtla,San Andrés Tuxtla,Veracruz,321,Cárdenas,Cárdenas,Tabasco
+3290,TULUM - PLAYA DEL CARMEN,112,Tulum,Tulum,Quintana Roo,108,Playa del Carmen Turística,Playa del Carmen,Quintana Roo
+3300,VALLADOLID - CHICHÉN ITZÁ,394,Valladolid,Valladolid,Yucatán,385,Chichén Itzá,Chichén Itzá,Yucatán
+3312,XALAPA - JUAN DÍAZ COVARRUBIAS,146,Xalapa CAXA,Xalapa Enríquez,Veracruz,352,Juan Díaz Covarrubias,Juan Díaz Covarrubias,Veracruz
+3323,COATZACOALCOS - LAGUNAS,147,Coatzacoalcos,Coatzacoalcos,Veracruz,83,Restaurante Paraíso 2,Lagunas,Oaxaca
+3331,CDMX - MATÍAS ROMERO,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,250,Matías Romero,Matías Romero,Oaxaca
+3343,CDMX - COMITÁN,3,México TAPO Lujo,México TAPO,Ciudad de México,189,Comitán de Domínguez,Comitán de Domínguez,Chiapas
+3354,VERACRUZ - CALPULALPAN,143,Veracruz,Veracruz,Veracruz,332,Calpulalpan,Calpulalpan,Tlaxcala
+3366,TLALNEPANTLA - MÉRIDA,18,Tlalnepantla,Tlalnepantla,Estado de México,176,Mérida Centro Histórico,Mérida,Yucatán
+3374,PAPANTLA - CERRO AZUL,364,Papantla de Olarte,Papantla de Olarte,Veracruz,340,Cerro Azul,Cerro Azul,Veracruz
+3384,PUEBLA - TEPEACA,84,Puebla CAPU,Puebla,Puebla,305,Tepeaca,Tepeaca,Puebla
+3398,MINATITLÁN - ARRIAGA,159,Minatitlán,Minatitlán,Veracruz,186,Arriaga,Arriaga,Chiapas
+3409,ESCÁRCEGA - MÉRIDA,27,Escárcega,Escárcega,Campeche,387,Mérida Terminal Única,Mérida Terminal Única,Yucatán
+3417,CHETUMAL - ESCÁRCEGA,117,Chetumal,Chetumal,Quintana Roo,27,Escárcega,Escárcega,Campeche
+3427,ORIZABA - XPUJIL,151,Orizaba,Orizaba,Veracruz,185,Xpujil,Xpujil,Campeche
+3437,TIERRA BLANCA - LOMA BONITA,162,Tierra Blanca,Tierra Blanca,Veracruz,248,Loma Bonita,Loma Bonita,Oaxaca
+3448,CANCÚN - JUAN DÍAZ COVARRUBIAS,100,Cancún,Cancún,Quintana Roo,352,Juan Díaz Covarrubias,Juan Díaz Covarrubias,Veracruz
+3459,VERACRUZ - SOTO LA MARINA,143,Veracruz,Veracruz,Veracruz,329,Soto la Marina,Soto la Marina,Tamaulipas
+3469,MINATITLÁN - XALAPA,159,Minatitlán,Minatitlán,Veracruz,146,Xalapa CAXA,Xalapa Enríquez,Veracruz
+3478,TULUM - CIUDAD DEL CARMEN,112,Tulum,Tulum,Quintana Roo,24,Ciudad del Carmen,Ciudad del Carmen,Campeche
+3492,CDMX - CHAMPOTÓN,1,México TAPO,México TAPO,Ciudad de México,182,Champotón,Champotón,Campeche
+3501,PAPANTLA - TLALNEPANTLA,364,Papantla de Olarte,Papantla de Olarte,Veracruz,18,Tlalnepantla,Tlalnepantla,Estado de México
+3510,CDMX - CIUDAD DEL CARMEN,3,México TAPO Lujo,México TAPO,Ciudad de México,24,Ciudad del Carmen,Ciudad del Carmen,Campeche
+3520,SAN ANDRÉS TUXTLA - PLAYA DEL CARMEN,369,San Andrés Tuxtla,San Andrés Tuxtla,Veracruz,108,Playa del Carmen Turística,Playa del Carmen,Quintana Roo
+3530,TUXPAN - TUXTLA GUTIÉRREZ,161,Tuxpan,Tuxpan,Veracruz,29,Tuxtla Gutiérrez,Tuxtla Gutiérrez,Chiapas
+3540,MATAMOROS - TUXTEPEC,327,Matamoros,Matamoros,Tamaulipas,274,Tuxtepec,Tuxtepec,Oaxaca
+3550,MINATITLÁN - MATAMOROS,159,Minatitlán,Minatitlán,Veracruz,327,Matamoros,Matamoros,Tamaulipas
+3558,ACAYUCAN - VILLAHERMOSA,158,Acayucan,Acayucan,Veracruz,122,Villahermosa Intermedio,Villahermosa,Tabasco
+3567,PUEBLA - TUXPAN,84,Puebla CAPU,Puebla,Puebla,161,Tuxpan,Tuxpan,Veracruz
+3576,MINATITLÁN - SAN CRISTÓBAL,160,Minatitlán Terminal Sur,Minatitlán,Veracruz,35,San Cristóbal de las Casas,San Cristóbal de las Casas,Chiapas
+3585,CDMX - SAN FELIPE IXTACUIXTLA,1,México TAPO,México TAPO,Ciudad de México,142,San Felipe Ixtacuixtla,San Felipe Ixtacuixtla,Tlaxcala
+3595,MATAMOROS - CÓRDOBA,327,Matamoros,Matamoros,Tamaulipas,150,Córdoba,Córdoba,Veracruz
+3603,TEZIUTLÁN - PUEBLA,89,La Minera Puebla,Teziutlán,Puebla,84,Puebla CAPU,Puebla,Puebla
+3612,JOSÉ CARDEL - CDMX,156,José Cardel,José Cardel,Veracruz,15,Santa Martha Acatitla,Ciudad de México,Ciudad de México
+3622,CALKINÍ - VILLAHERMOSA,181,Calkiní,Calkiní,Campeche,121,Villahermosa,Villahermosa,Tabasco
+3631,MINATITLÁN - VILLAHERMOSA,160,Minatitlán Terminal Sur,Minatitlán,Veracruz,121,Villahermosa,Villahermosa,Tabasco
+3641,VERACRUZ - ALTOTONGA,143,Veracruz,Veracruz,Veracruz,335,Altotonga,Altotonga,Veracruz
+3650,MÉRIDA - TONALÁ,176,Mérida Centro Histórico,Mérida,Yucatán,200,Tonalá,Tonalá,Chiapas
+3662,NANCHITAL - XALAPA,170,Nanchital,Nanchital de Lázaro Cárdenas del Río,Veracruz,146,Xalapa CAXA,Xalapa Enríquez,Veracruz
+3673,CAMPECHE - CDMX,22,Campeche,Campeche,Campeche,205,Indios Verdes,Indios Verdes,Ciudad de México
+3684,PACHUCA - TAMPICO,53,Pachuca de Soto,Pachuca de Soto,Hidalgo,135,Tampico,Tampico,Tamaulipas
+3692,COATZACOALCOS - PUEBLA,147,Coatzacoalcos,Coatzacoalcos,Veracruz,86,Paseo Destino,Puebla,Puebla
+3701,VALLADOLID - VILLAHERMOSA,394,Valladolid,Valladolid,Yucatán,121,Villahermosa,Villahermosa,Tabasco
+3713,VERACRUZ - VILLAHERMOSA,143,Veracruz,Veracruz,Veracruz,122,Villahermosa Intermedio,Villahermosa,Tabasco
+3723,TAMPICO - MATAMOROS,136,Tampico Alterna Norte,Tampico,Tamaulipas,327,Matamoros,Matamoros,Tamaulipas
+3732,CDMX - TEHUANTEPEC,1,México TAPO,México TAPO,Ciudad de México,269,Tehuantepec,Tehuantepec,Oaxaca
+3741,TUXTLA GUTIÉRREZ - COMALCALCO,29,Tuxtla Gutiérrez,Tuxtla Gutiérrez,Chiapas,126,Comalcalco,Comalcalco,Tabasco
+3751,PARAÍSO - CDMX,129,Paraíso,Paraíso,Tabasco,10,Central México Norte,Ciudad de México,Ciudad de México
+3763,MÉRIDA - BALANCÁN,176,Mérida Centro Histórico,Mérida,Yucatán,320,Balancán,Balancán,Tabasco
+3773,TUXTLA GUTIÉRREZ - ORIZABA,29,Tuxtla Gutiérrez,Tuxtla Gutiérrez,Chiapas,151,Orizaba,Orizaba,Veracruz
+3782,TEHUACÁN - SANTA MARÍA ZACATEPEC,90,Tehuacán,Tehuacán,Puebla,260,Santa María Zacatepec,Santa María Zacatepec,Oaxaca
+3791,AGUA DULCE - POZA RICA,334,Agua Dulce,Agua Dulce,Veracruz,152,Poza Rica,Poza Rica,Veracruz
+3801,COATZACOALCOS - REYNOSA,147,Coatzacoalcos,Coatzacoalcos,Veracruz,137,Reynosa,Reynosa,Tamaulipas
+3810,VERACRUZ - TAMPICO,143,Veracruz,Veracruz,Veracruz,136,Tampico Alterna Norte,Tampico,Tamaulipas
+3820,JOSÉ CARDEL - MINATITLÁN,156,José Cardel,José Cardel,Veracruz,159,Minatitlán,Minatitlán,Veracruz
+3829,VILLAHERMOSA - FRONTERA,121,Villahermosa,Villahermosa,Tabasco,125,Frontera,Frontera,Tabasco
+3837,TEHUANTEPEC - MINATITLÁN,269,Tehuantepec,Tehuantepec,Oaxaca,159,Minatitlán,Minatitlán,Veracruz
+3846,CDMX - MINATITLÁN,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,159,Minatitlán,Minatitlán,Veracruz
+3858,TEHUACÁN - CDMX,90,Tehuacán,Tehuacán,Puebla,1,México TAPO,México TAPO,Ciudad de México
+3870,APIZACO - XALAPA,331,Apizaco,Apizaco,Tlaxcala,146,Xalapa CAXA,Xalapa Enríquez,Veracruz
+3878,TUXPAN - ACAYUCAN,161,Tuxpan,Tuxpan,Veracruz,158,Acayucan,Acayucan,Veracruz
+3888,ÁLAMO - SAN FERNANDO,384,Álamo,Álamo,Veracruz,328,San Fernando,San Fernando,Tamaulipas
+3898,BACALAR - CÁRDENAS,119,Bacalar,Bacalar,Quintana Roo,321,Cárdenas,Cárdenas,Tabasco
+3907,PLAYA DEL CARMEN - COATZACOALCOS,109,Playa del Carmen Alterna,Playa del Carmen,Quintana Roo,147,Coatzacoalcos,Coatzacoalcos,Veracruz
+3921,IXTAPALUCA - TAMPICO,21,Terminal Ixtapaluca,Ixtapaluca,Estado de México,135,Tampico,Tampico,Tamaulipas
+3930,TECAMACHALCO - CDMX,302,Tecamachalco,Tecamachalco,Puebla,15,Santa Martha Acatitla,Ciudad de México,Ciudad de México
+3939,RAUDALES MALPASO - PLAYA DEL CARMEN,198,Raudales Malpaso,Raudales Malpaso,Chiapas,109,Playa del Carmen Alterna,Playa del Carmen,Quintana Roo
+3948,PLAYA DEL CARMEN - XALAPA,109,Playa del Carmen Alterna,Playa del Carmen,Quintana Roo,146,Xalapa CAXA,Xalapa Enríquez,Veracruz
+3958,TLALNEPANTLA - TUXTLA GUTIÉRREZ,18,Tlalnepantla,Tlalnepantla,Estado de México,29,Tuxtla Gutiérrez,Tuxtla Gutiérrez,Chiapas
+3969,VILLAHERMOSA - CIUDAD DEL CARMEN,122,Villahermosa Intermedio,Villahermosa,Tabasco,24,Ciudad del Carmen,Ciudad del Carmen,Campeche
+3979,PUEBLA - LIBRES UNO,84,Puebla CAPU,Puebla,Puebla,93,Libres,Libres UNO,Puebla
+3989,CDMX - MARTÍNEZ DE LA TORRE,10,Central México Norte,Ciudad de México,Ciudad de México,357,Martínez de la Torre,Martínez de la Torre,Veracruz
+3998,CDMX - GUTIÉRREZ ZAMORA,1,México TAPO,México TAPO,Ciudad de México,350,Gutiérrez Zamora,Gutiérrez Zamora,Veracruz
+4010,CDMX - TEHUANTEPEC,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,269,Tehuantepec,Tehuantepec,Oaxaca
+4019,HUIXTLA - CDMX,191,Huixtla,Huixtla,Chiapas,10,Central México Norte,Ciudad de México,Ciudad de México
+4029,PUEBLA - CDMX,84,Puebla CAPU,Puebla,Puebla,205,Indios Verdes,Indios Verdes,Ciudad de México
+4040,CDMX - TULUM,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,112,Tulum,Tulum,Quintana Roo
+4049,CANCÚN - TEHUANTEPEC,100,Cancún,Cancún,Quintana Roo,269,Tehuantepec,Tehuantepec,Oaxaca
+4059,CDMX - POZA RICA,6,"Aeropuerto AICM T2, CDMX",Ciudad de México,Ciudad de México,152,Poza Rica,Poza Rica,Veracruz
+4072,NARANJOS - TAMPICO ALTO,359,Naranjos,Naranjos,Veracruz,373,Tampico Alto,Tampico Alto,Veracruz
+4082,COSAMALOAPAN - PLAYA DEL CARMEN,163,Cosamaloapan,Cosamaloapan,Veracruz,108,Playa del Carmen Turística,Playa del Carmen,Quintana Roo
+4092,PAPANTLA - VILLAHERMOSA,364,Papantla de Olarte,Papantla de Olarte,Veracruz,121,Villahermosa,Villahermosa,Tabasco
+4105,PACHUCA - CDMX,55,Tulipanes Gran Sur,Pachuca de Soto,Hidalgo,10,Central México Norte,Ciudad de México,Ciudad de México
+4116,MÉRIDA - PLAYA DEL CARMEN,178,Mérida Terminal Paseo 60,Mérida,Yucatán,109,Playa del Carmen Alterna,Playa del Carmen,Quintana Roo
+4125,CANCÚN - ISLA,100,Cancún,Cancún,Quintana Roo,175,Isla,Isla,Veracruz
+4135,CDMX - CUICATLÁN,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,241,Cuicatlán,Cuicatlán,Oaxaca
+4143,CDMX - CANCÚN,10,Central México Norte,Ciudad de México,Ciudad de México,100,Cancún,Cancún,Quintana Roo
+4152,TUXTEPEC - ESCÁRCEGA,274,Tuxtepec,Tuxtepec,Oaxaca,27,Escárcega,Escárcega,Campeche
+4161,IXTAPALUCA - TULUM,21,Terminal Ixtapaluca,Ixtapaluca,Estado de México,112,Tulum,Tulum,Quintana Roo
+4172,JOACHÍN - ACAYUCAN,351,Joachín,Joachín,Veracruz,158,Acayucan,Acayucan,Veracruz
+4182,BACALAR - PLAYA DEL CARMEN,119,Bacalar,Bacalar,Quintana Roo,108,Playa del Carmen Turística,Playa del Carmen,Quintana Roo
+4190,TUXTLA GUTIÉRREZ - POZA RICA,29,Tuxtla Gutiérrez,Tuxtla Gutiérrez,Chiapas,152,Poza Rica,Poza Rica,Veracruz
+4199,TAMPICO - TUXPAN,136,Tampico Alterna Norte,Tampico,Tamaulipas,161,Tuxpan,Tuxpan,Veracruz
+4210,CDMX - OAXACA,15,Santa Martha Acatitla,Ciudad de México,Ciudad de México,62,Oaxaca,Oaxaca de Juárez,Oaxaca
+4218,PLAYA DEL CARMEN - HUIMANGUILLO,108,Playa del Carmen Turística,Playa del Carmen,Quintana Roo,322,Huimanguillo,Huimanguillo,Tabasco
+4226,COATZACOALCOS - VERACRUZ,147,Coatzacoalcos,Coatzacoalcos,Veracruz,144,Veracruz Norte,Veracruz,Veracruz
+4238,TEHUACÁN - VERACRUZ,90,Tehuacán,Tehuacán,Puebla,143,Veracruz,Veracruz,Veracruz
+4247,TANTOYUCA - TAMPICO,374,Tantoyuca,Tantoyuca,Veracruz,135,Tampico,Tampico,Tamaulipas
+4256,TAMPICO - POZA RICA,135,Tampico,Tampico,Tamaulipas,154,Poza Rica Alterna Petrolera,Poza Rica,Veracruz
+4264,CHOLULA - PUEBLA,285,Cholula,Cholula,Puebla,84,Puebla CAPU,Puebla,Puebla
+4278,MOTOZINTLA - SAN CRISTÓBAL,194,Motozintla,Motozintla,Chiapas,35,San Cristóbal de las Casas,San Cristóbal de las Casas,Chiapas
+4287,CDMX - FELIPE CARRILLO PUERTO,1,México TAPO,México TAPO,Ciudad de México,311,Felipe Carrillo Puerto,Felipe Carrillo Puerto,Quintana Roo
+4297,VILLAHERMOSA - CDMX,121,Villahermosa,Villahermosa,Tabasco,208,Patio Santa Fe,Patio Santa Fe,Ciudad de México
+4306,OAXACA - TEHUANTEPEC,62,Oaxaca,Oaxaca de Juárez,Oaxaca,269,Tehuantepec,Tehuantepec,Oaxaca
+4317,TUXTLA GUTIÉRREZ - MÉRIDA,29,Tuxtla Gutiérrez,Tuxtla Gutiérrez,Chiapas,387,Mérida Terminal Única,Mérida Terminal Única,Yucatán
+4327,MATAMOROS - COATZACOALCOS,327,Matamoros,Matamoros,Tamaulipas,147,Coatzacoalcos,Coatzacoalcos,Veracruz
+4339,JUAN RODRÍGUEZ CLARA - CÓRDOBA,353,Juan Rodríguez Clara,Juan Rodríguez Clara,Veracruz,150,Córdoba,Córdoba,Veracruz
+4348,CDMX - TENOSIQUE,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,134,Tenosique,Tenosique de Pino Suárez,Tabasco
+4361,HUIXTLA - OAXACA,191,Huixtla,Huixtla,Chiapas,65,Oaxaca Periférico,Oaxaca de Juárez,Oaxaca
+4369,MINATITLÁN - JOSÉ CARDEL,159,Minatitlán,Minatitlán,Veracruz,156,José Cardel,José Cardel,Veracruz
+4377,SALINA CRUZ - TAMPICO,69,Salina Cruz,Salina Cruz,Oaxaca,135,Tampico,Tampico,Tamaulipas
+4386,CATEMACO - COATZACOALCOS,339,Catemaco,Catemaco,Veracruz,147,Coatzacoalcos,Coatzacoalcos,Veracruz
+4394,PEROTE - VERACRUZ,155,Perote,Perote,Veracruz,144,Veracruz Norte,Veracruz,Veracruz
+4405,LOMA BONITA - TIERRA BLANCA,248,Loma Bonita,Loma Bonita,Oaxaca,162,Tierra Blanca,Tierra Blanca,Veracruz
+4416,COATZACOALCOS - REFORMA DE PINEDA,147,Coatzacoalcos,Coatzacoalcos,Veracruz,253,Reforma de Pineda,Reforma de Pineda,Oaxaca
+4425,OAXACA - CDMX,62,Oaxaca,Oaxaca de Juárez,Oaxaca,203,Cárcel de Mujeres,Cárcel de Mujeres,Ciudad de México
+4433,VALLADOLID - TULUM,394,Valladolid,Valladolid,Yucatán,112,Tulum,Tulum,Quintana Roo
+4442,CDMX - CÓRDOBA,12,México Taxqueña,Ciudad de México,Ciudad de México,150,Córdoba,Córdoba,Veracruz
+4450,OAXACA - IXTAPALUCA,65,Oaxaca Periférico,Oaxaca de Juárez,Oaxaca,21,Terminal Ixtapaluca,Ixtapaluca,Estado de México
+4459,CANCÚN - ESCUINTLA,100,Cancún,Cancún,Quintana Roo,190,Escuintla,Escuintla,Chiapas
+4471,TLALNEPANTLA - MATÍAS ROMERO,18,Tlalnepantla,Tlalnepantla,Estado de México,250,Matías Romero,Matías Romero,Oaxaca
+4480,CDMX - REYNOSA,1,México TAPO,México TAPO,Ciudad de México,137,Reynosa,Reynosa,Tamaulipas
+4490,CDMX - TEKAX,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,390,Tekax de Álvaro Obregón,Tekax de Álvaro Obregón,Yucatán
+4501,CAMPECHE - CÁRDENAS,22,Campeche,Campeche,Campeche,321,Cárdenas,Cárdenas,Tabasco
+4511,EMILIANO ZAPATA - CDMX,131,Emiliano Zapata Tab.,Emiliano Zapata,Tabasco,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México
+4522,TULUM - CDMX,112,Tulum,Tulum,Quintana Roo,10,Central México Norte,Ciudad de México,Ciudad de México
+4531,CDMX - SAN JUAN TEPOSCOLULA,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,77,San Juan Teposcolula,San Juan Teposcolula,Oaxaca
+4542,CIUDAD MENDOZA - CDMX,341,Ciudad Mendoza,Ciudad Mendoza,Veracruz,12,México Taxqueña,Ciudad de México,Ciudad de México
+4554,REFORMA DE PINEDA - COATZACOALCOS,253,Reforma de Pineda,Reforma de Pineda,Oaxaca,147,Coatzacoalcos,Coatzacoalcos,Veracruz
+4563,CINTALAPA - HUATULCO,187,Cintalapa,Cintalapa,Chiapas,67,Huatulco,Santa María Huatulco,Oaxaca
+4574,MÉRIDA - PLAYA DEL CARMEN,387,Mérida Terminal Única,Mérida Terminal Única,Yucatán,108,Playa del Carmen Turística,Playa del Carmen,Quintana Roo
+4584,COSAMALOAPAN - VERACRUZ,163,Cosamaloapan,Cosamaloapan,Veracruz,144,Veracruz Norte,Veracruz,Veracruz
+4594,CDMX - AGUA DULCE,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,334,Agua Dulce,Agua Dulce,Veracruz
+4605,TLALNEPANTLA - PLAYA VICENTE,18,Tlalnepantla,Tlalnepantla,Estado de México,367,Playa Vicente,Playa Vicente,Veracruz
+4614,CDMX - OAXACA,201,Caseta de Tlalpan,Caseta de Tlalpan,Ciudad de México,65,Oaxaca Periférico,Oaxaca de Juárez,Oaxaca
+4623,NANCHITAL - PARAÍSO,170,Nanchital,Nanchital de Lázaro Cárdenas del Río,Veracruz,129,Paraíso,Paraíso,Tabasco
+4632,GUTIÉRREZ ZAMORA - PUEBLA,350,Gutiérrez Zamora,Gutiérrez Zamora,Veracruz,84,Puebla CAPU,Puebla,Puebla
+4646,CDMX - FELIPE CARRILLO PUERTO,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,311,Felipe Carrillo Puerto,Felipe Carrillo Puerto,Quintana Roo
+4654,MÉRIDA - VERACRUZ,176,Mérida Centro Histórico,Mérida,Yucatán,144,Veracruz Norte,Veracruz,Veracruz
+4665,CDMX - ACATLÁN DE OSORIO,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,279,Acatlán de Osorio,Acatlán de Osorio,Puebla
+4674,ORIZABA - MINATITLÁN,151,Orizaba,Orizaba,Veracruz,160,Minatitlán Terminal Sur,Minatitlán,Veracruz
+4685,TLALNEPANTLA - TLAXIACO,18,Tlalnepantla,Tlalnepantla,Estado de México,71,Tlaxiaco,Heroica Ciudad de Tlaxiaco,Oaxaca
+4693,SANTIAGO TUXTLA - CDMX,372,Santiago Tuxtla,Santiago Tuxtla,Veracruz,1,México TAPO,México TAPO,Ciudad de México
+4703,LA VENTA - PUEBLA,324,La Venta,La Venta,Tabasco,84,Puebla CAPU,Puebla,Puebla
+4715,CDMX - TLACOTEPEC,15,Santa Martha Acatitla,Ciudad de México,Ciudad de México,96,Tlacotepec,Tlacotepec de Benito Juárez,Puebla
+4723,COATZACOALCOS - ISLA,147,Coatzacoalcos,Coatzacoalcos,Veracruz,175,Isla,Isla,Veracruz
+4735,SAN JUAN CACAHUATEPEC - CDMX,76,San Juan Cacahuatepec,San Juan Cacahuatepec,Oaxaca,10,Central México Norte,Ciudad de México,Ciudad de México
+4745,CHIAPA DE CORZO - CDMX,33,Chiapa de Corzo,Chiapa de Corzo,Chiapas,1,México TAPO,México TAPO,Ciudad de México
+4755,CAMPECHE - VILLAHERMOSA,22,Campeche,Campeche,Campeche,122,Villahermosa Intermedio,Villahermosa,Tabasco
+4764,TECOLUTLA - CDMX,168,Costa Esmeralda,Tecolutla,Veracruz,10,Central México Norte,Ciudad de México,Ciudad de México
+4773,TLALNEPANTLA - CAMPECHE,18,Tlalnepantla,Tlalnepantla,Estado de México,22,Campeche,Campeche,Campeche
+4783,VERACRUZ - SANTIAGO TUXTLA,143,Veracruz,Veracruz,Veracruz,372,Santiago Tuxtla,Santiago Tuxtla,Veracruz
+4794,POZA RICA - CDMX,152,Poza Rica,Poza Rica,Veracruz,10,Central México Norte,Ciudad de México,Ciudad de México
+4802,CDMX - FRONTERA,1,México TAPO,México TAPO,Ciudad de México,125,Frontera,Frontera,Tabasco
+4810,PARAÍSO - MINATITLÁN,129,Paraíso,Paraíso,Tabasco,160,Minatitlán Terminal Sur,Minatitlán,Veracruz
+4819,JUCHITÁN - TUXPAN,246,Juchitán de Zaragoza,Juchitán de Zaragoza,Oaxaca,161,Tuxpan,Tuxpan,Veracruz
+4828,VERACRUZ - REYNOSA,143,Veracruz,Veracruz,Veracruz,139,Reynosa Juárez,Reynosa,Tamaulipas
+4839,TIERRA BLANCA - CDMX,162,Tierra Blanca,Tierra Blanca,Veracruz,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México
+4848,ALVARADO - CÓRDOBA,336,Alvarado,Alvarado,Veracruz,150,Córdoba,Córdoba,Veracruz
+4857,MINATITLÁN - REYNOSA,159,Minatitlán,Minatitlán,Veracruz,137,Reynosa,Reynosa,Tamaulipas
+4868,PUEBLA - TAPACHULA,84,Puebla CAPU,Puebla,Puebla,36,Tapachula ADO,Tapachula de Córdova y Ordóñez,Chiapas
+4880,TUXTLA GUTIÉRREZ - CIUDAD DEL CARMEN,29,Tuxtla Gutiérrez,Tuxtla Gutiérrez,Chiapas,24,Ciudad del Carmen,Ciudad del Carmen,Campeche
+4889,VILLAHERMOSA - LA VENTA,121,Villahermosa,Villahermosa,Tabasco,324,La Venta,La Venta,Tabasco
+4902,JUCHITÁN - HUIXTLA,246,Juchitán de Zaragoza,Juchitán de Zaragoza,Oaxaca,191,Huixtla,Huixtla,Chiapas
+4911,TIERRA BLANCA - COATZACOALCOS,162,Tierra Blanca,Tierra Blanca,Veracruz,147,Coatzacoalcos,Coatzacoalcos,Veracruz
+4923,HUAUCHINANGO - TAMPICO,289,Huauchinango,Huauchinango,Puebla,135,Tampico,Tampico,Tamaulipas
+4931,VERACRUZ - OAXACA,144,Veracruz Norte,Veracruz,Veracruz,62,Oaxaca,Oaxaca de Juárez,Oaxaca
+4941,CDMX - SANTO DOMINGO INGENIO,1,México TAPO,México TAPO,Ciudad de México,267,Santo Domingo Ingenio,Santo Domingo Ingenio,Oaxaca
+4951,SAN ANDRÉS TUXTLA - OAXACA,369,San Andrés Tuxtla,San Andrés Tuxtla,Veracruz,62,Oaxaca,Oaxaca de Juárez,Oaxaca
+4962,JOSÉ CARDEL - PEROTE,156,José Cardel,José Cardel,Veracruz,155,Perote,Perote,Veracruz
+4973,TAMPICO - ACAYUCAN,136,Tampico Alterna Norte,Tampico,Tamaulipas,158,Acayucan,Acayucan,Veracruz
+4982,PALENQUE - TUXTLA GUTIÉRREZ,40,Palenque Centro,Palenque,Chiapas,29,Tuxtla Gutiérrez,Tuxtla Gutiérrez,Chiapas
+4995,TULUM - PALENQUE,112,Tulum,Tulum,Quintana Roo,40,Palenque Centro,Palenque,Chiapas
+5006,CÓRDOBA - TRES VALLES,150,Córdoba,Córdoba,Veracruz,379,Tres Valles,Tres Valles,Veracruz
+5014,NOCHIXTLÁN - ORIZABA,66,Nochixtlán,Nochixtlán,Oaxaca,151,Orizaba,Orizaba,Veracruz
+5023,CIUDAD DEL CARMEN - TEHUANTEPEC,24,Ciudad del Carmen,Ciudad del Carmen,Campeche,269,Tehuantepec,Tehuantepec,Oaxaca
+5032,VERACRUZ - SAN ANDRÉS TUXTLA,144,Veracruz Norte,Veracruz,Veracruz,369,San Andrés Tuxtla,San Andrés Tuxtla,Veracruz
+5041,CDMX - MINATITLÁN,12,México Taxqueña,Ciudad de México,Ciudad de México,159,Minatitlán,Minatitlán,Veracruz
+5050,CDMX - ZACAPOAXTLA,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,308,Zacapoaxtla,Zacapoaxtla,Puebla
+5060,COATZACOALCOS - OAXACA,147,Coatzacoalcos,Coatzacoalcos,Veracruz,64,Oaxaca AU Santa Rosa,Oaxaca de Juárez,Oaxaca
+5068,TUXTLA GUTIÉRREZ - BACALAR,29,Tuxtla Gutiérrez,Tuxtla Gutiérrez,Chiapas,119,Bacalar,Bacalar,Quintana Roo
+5079,JOSÉ CARDEL - APIZACO,156,José Cardel,José Cardel,Veracruz,331,Apizaco,Apizaco,Tlaxcala
+5088,JOSÉ CARDEL - CDMX,157,Chachalacas Alterna Cardel,José Cardel,Veracruz,1,México TAPO,México TAPO,Ciudad de México
+5097,SANTA CRUZ - LOMA BONITA,371,Santa Cruz,Santa Cruz,Veracruz,248,Loma Bonita,Loma Bonita,Oaxaca
+5107,POZA RICA - CHETUMAL,152,Poza Rica,Poza Rica,Veracruz,117,Chetumal,Chetumal,Quintana Roo
+5117,CDMX - FORTÍN DE LAS FLORES,10,Central México Norte,Ciudad de México,Ciudad de México,349,Fortín de las Flores,Fortín de las Flores,Veracruz
+5125,SALINA CRUZ - PACHUCA,69,Salina Cruz,Salina Cruz,Oaxaca,53,Pachuca de Soto,Pachuca de Soto,Hidalgo
+5133,CDMX - PACHUCA,10,Central México Norte,Ciudad de México,Ciudad de México,56,Villas de Pachuca,Pachuca de Soto,Hidalgo
+5141,SAN ANDRÉS TUXTLA - ORIZABA,369,San Andrés Tuxtla,San Andrés Tuxtla,Veracruz,151,Orizaba,Orizaba,Veracruz
+5151,PLAYA DEL CARMEN - TULUM,108,Playa del Carmen Turística,Playa del Carmen,Quintana Roo,115,Xel-Há,Tulum,Quintana Roo
+5159,CDMX - ASUNCIÓN IXTALTEPEC,1,México TAPO,México TAPO,Ciudad de México,73,Ixtaltepec,Asunción Ixtaltepec,Oaxaca
+5169,CDMX - TENOSIQUE,10,Central México Norte,Ciudad de México,Ciudad de México,134,Tenosique,Tenosique de Pino Suárez,Tabasco
+5178,CANCÚN - TULUM,100,Cancún,Cancún,Quintana Roo,114,Tulum Zona Arqueológica,Tulum,Quintana Roo
+5190,ORIZABA - TRES VALLES,151,Orizaba,Orizaba,Veracruz,379,Tres Valles,Tres Valles,Veracruz
+5199,SANTA CRUZ - MINATITLÁN,371,Santa Cruz,Santa Cruz,Veracruz,159,Minatitlán,Minatitlán,Veracruz
+5210,OAXACA - CDMX,62,Oaxaca,Oaxaca de Juárez,Oaxaca,11,Ejecutiva del Sur,Ciudad de México,Ciudad de México
+5222,REYNOSA - COATZACOALCOS,139,Reynosa Juárez,Reynosa,Tamaulipas,147,Coatzacoalcos,Coatzacoalcos,Veracruz
+5231,CDMX - CIUDAD IXTEPEC,3,México TAPO Lujo,México TAPO,Ciudad de México,240,Ciudad Ixtepec,Ciudad Ixtepec,Oaxaca
+5244,ESCUINTLA - TUXTLA GUTIÉRREZ,190,Escuintla,Escuintla,Chiapas,29,Tuxtla Gutiérrez,Tuxtla Gutiérrez,Chiapas
+5257,HUIMANGUILLO - REYNOSA,322,Huimanguillo,Huimanguillo,Tabasco,137,Reynosa,Reynosa,Tamaulipas
+5266,TEHUANTEPEC - TULUM,269,Tehuantepec,Tehuantepec,Oaxaca,112,Tulum,Tulum,Quintana Roo
+5275,CDMX - VILLAHERMOSA,1,México TAPO,México TAPO,Ciudad de México,122,Villahermosa Intermedio,Villahermosa,Tabasco
+5285,VERACRUZ - EMILIANO ZAPATA,143,Veracruz,Veracruz,Veracruz,131,Emiliano Zapata Tab.,Emiliano Zapata,Tabasco
+5294,PUEBLA - SAN MARTÍN TEXMELUCAN,84,Puebla CAPU,Puebla,Puebla,95,San Martín Texmelucan,San Martín Texmelucan de Labastida,Puebla
+5302,ESCÁRCEGA - BACALAR,27,Escárcega,Escárcega,Campeche,119,Bacalar,Bacalar,Quintana Roo
+5310,JOSÉ MARÍA MORELOS - CHETUMAL,312,José María Morelos,José María Morelos,Quintana Roo,117,Chetumal,Chetumal,Quintana Roo
+5318,PLAYA DEL CARMEN - PUEBLA,109,Playa del Carmen Alterna,Playa del Carmen,Quintana Roo,84,Puebla CAPU,Puebla,Puebla
+5326,POZA RICA - PARAÍSO,152,Poza Rica,Poza Rica,Veracruz,129,Paraíso,Paraíso,Tabasco
+5335,VERACRUZ - PIJIJIAPAN,143,Veracruz,Veracruz,Veracruz,197,Pijijiapan,Pijijiapan,Chiapas
+5346,TAPACHULA - IXTAPALUCA,36,Tapachula ADO,Tapachula de Córdova y Ordóñez,Chiapas,21,Terminal Ixtapaluca,Ixtapaluca,Estado de México
+5354,TONALÁ - ACAYUCAN,200,Tonalá,Tonalá,Chiapas,158,Acayucan,Acayucan,Veracruz
+5362,ATEMPAN - CDMX,283,Atempan,Atempan,Puebla,1,México TAPO,México TAPO,Ciudad de México
+5375,IXTAPALUCA - CÁRDENAS,21,Terminal Ixtapaluca,Ixtapaluca,Estado de México,321,Cárdenas,Cárdenas,Tabasco
+5386,SANTA CRUZ - PLAYA DEL CARMEN,371,Santa Cruz,Santa Cruz,Veracruz,109,Playa del Carmen Alterna,Playa del Carmen,Quintana Roo
+5396,REYNOSA - CÓRDOBA,137,Reynosa,Reynosa,Tamaulipas,150,Córdoba,Córdoba,Veracruz
+5405,TRES VALLES - PUEBLA,379,Tres Valles,Tres Valles,Veracruz,84,Puebla CAPU,Puebla,Puebla
+5416,CANCÚN - VERACRUZ,100,Cancún,Cancún,Quintana Roo,144,Veracruz Norte,Veracruz,Veracruz
+5426,CDMX - SAN PEDRO AMUZGOS,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,259,San Pedro Amuzgos,San Pedro Amuzgos,Oaxaca
+5434,PLAYA DEL CARMEN - TIZIMÍN,109,Playa del Carmen Alterna,Playa del Carmen,Quintana Roo,392,Tizimín,Tizimín,Yucatán
+5444,PLAYA DEL CARMEN - FELIPE CARRILLO PUERTO,108,Playa del Carmen Turística,Playa del Carmen,Quintana Roo,311,Felipe Carrillo Puerto,Felipe Carrillo Puerto,Quintana Roo
+5456,MINATITLÁN - SANTO DOMINGO ZANATEPEC,160,Minatitlán Terminal Sur,Minatitlán,Veracruz,80,Santo Domingo Zanatepec,Santo Domingo Zanatepec,Oaxaca
+5468,JUCHITÁN - TEHUANTEPEC,246,Juchitán de Zaragoza,Juchitán de Zaragoza,Oaxaca,269,Tehuantepec,Tehuantepec,Oaxaca
+5480,OAXACA - COATZACOALCOS,64,Oaxaca AU Santa Rosa,Oaxaca de Juárez,Oaxaca,147,Coatzacoalcos,Coatzacoalcos,Veracruz
+5490,PUEBLA - CDMX,84,Puebla CAPU,Puebla,Puebla,3,México TAPO Lujo,México TAPO,Ciudad de México
+5500,CDMX - JÁLTIPAN DE MORELOS,5,"Aeropuerto AICM T1, CDMX",Ciudad de México,Ciudad de México,354,Jáltipan de Morelos,Jáltipan de Morelos,Veracruz
+5510,MOTOZINTLA - PLAYA DEL CARMEN,194,Motozintla,Motozintla,Chiapas,108,Playa del Carmen Turística,Playa del Carmen,Quintana Roo

@@ -1,0 +1,595 @@
+# -*- coding: utf-8 -*-
+"""
+SCRAPERFINAL — Motor multipestaña día por día para https://www.ado.com.mx
+Extrae: ruta_id, origen, destino, fecha_viaje, hora_salida, hora_llegada, duracion,
+        marca, es_4_marcas, precio_base y precio_promo (sin asientos libres).
+Guarda progreso incremental en SQLite por (ruta_id, fecha_viaje) para pausar y reanudar.
+"""
+import argparse
+import asyncio
+import csv
+import os
+import re
+import sqlite3
+import sys
+import time
+import unicodedata
+from datetime import date, datetime, timedelta
+from playwright.async_api import async_playwright, TimeoutError as PWTimeout
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+SALIDAS_DIR = os.path.join(BASE_DIR, "salidas")
+os.makedirs(SALIDAS_DIR, exist_ok=True)
+
+DEFAULT_START_DATE = "2027-01-05"
+DEFAULT_NUM_DAYS = 77  # 2027-01-05 a 2027-03-22
+DELAY_SECONDS = 1.0
+MAX_WAIT_SECONDS = 28.0
+
+BRAND_ID_MAP = {
+    1: "ADO",
+    2: "AU",
+    4: "ADO PLATINO",
+    5: "ADO GL",
+    6: "ADO CONECTA / DIAMANTE",
+    20: "OCC",
+}
+
+
+def slugify(text: str) -> str:
+    s = text.strip().lower()
+    s = unicodedata.normalize("NFKD", s)
+    s = "".join(ch for ch in s if not unicodedata.combining(ch))
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    return s
+
+
+def format_fecha_ado(fecha_viaje: str) -> tuple[str, str]:
+    dt = datetime.strptime(fecha_viaje, "%Y-%m-%d")
+    dmy = dt.strftime("%d/%m/%Y")
+    return dmy, f"{dmy}%2000:00:00"
+
+
+def build_date_list(desde: str, hasta: str | None, dias: int) -> list[str]:
+    d0 = date.fromisoformat(desde)
+    if hasta:
+        d1 = date.fromisoformat(hasta)
+        if d1 < d0:
+            raise ValueError("--hasta no puede ser menor que --desde")
+        total = (d1 - d0).days + 1
+    else:
+        total = max(1, int(dias))
+    return [(d0 + timedelta(days=i)).isoformat() for i in range(total)]
+
+
+def init_db(db_path: str, csv_path: str) -> tuple[sqlite3.Connection, list[dict]]:
+    conn = sqlite3.connect(db_path, timeout=30)
+    conn.execute("PRAGMA journal_mode=WAL;")
+    conn.execute("PRAGMA synchronous=NORMAL;")
+    cur = conn.cursor()
+
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS rutas (
+            ruta_id             INTEGER PRIMARY KEY,
+            nombre_ruta         TEXT NOT NULL,
+            origen_terminal_id  INTEGER,
+            origen_terminal     TEXT NOT NULL,
+            origen_ciudad       TEXT,
+            origen_estado       TEXT,
+            destino_terminal_id INTEGER,
+            destino_terminal    TEXT NOT NULL,
+            destino_ciudad      TEXT,
+            destino_estado      TEXT
+        )
+    """)
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS progreso (
+            ruta_id       INTEGER NOT NULL,
+            fecha_viaje   TEXT NOT NULL,
+            status        TEXT NOT NULL,
+            trips_found   INTEGER NOT NULL DEFAULT 0,
+            last_error    TEXT,
+            updated_at    TEXT NOT NULL,
+            PRIMARY KEY (ruta_id, fecha_viaje)
+        )
+    """)
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS corridas_reales (
+            id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+            ruta_id             INTEGER NOT NULL,
+            origen_terminal_id  INTEGER,
+            destino_terminal_id INTEGER,
+            origen_terminal     TEXT,
+            destino_terminal    TEXT,
+            fecha_viaje         TEXT NOT NULL,
+            hora_salida         TEXT NOT NULL,
+            hora_llegada        TEXT,
+            duracion            TEXT,
+            marca               TEXT,
+            es_4_marcas         INTEGER NOT NULL DEFAULT 0,
+            precio_base         REAL,
+            precio_promo        REAL,
+            scraped_at          TEXT NOT NULL,
+            UNIQUE(ruta_id, fecha_viaje, hora_salida, marca, precio_base, precio_promo)
+        )
+    """)
+    cur.execute("CREATE INDEX IF NOT EXISTS idx_corridas_fecha ON corridas_reales(fecha_viaje);")
+    cur.execute("CREATE INDEX IF NOT EXISTS idx_corridas_ruta ON corridas_reales(ruta_id);")
+    cur.execute("CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT)")
+    cur.execute("INSERT OR REPLACE INTO meta (key, value) VALUES ('csv_origen', ?)", (os.path.basename(csv_path),))
+
+    rutas = []
+    with open(csv_path, "r", encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            r = {
+                "ruta_id": int(row["ruta_id"]),
+                "nombre_ruta": row["nombre_ruta"],
+                "origen_terminal_id": int(row["origen_terminal_id"]),
+                "origen_terminal": row["origen_terminal"],
+                "origen_ciudad": row["origen_ciudad"],
+                "origen_estado": row["origen_estado"],
+                "destino_terminal_id": int(row["destino_terminal_id"]),
+                "destino_terminal": row["destino_terminal"],
+                "destino_ciudad": row["destino_ciudad"],
+                "destino_estado": row["destino_estado"],
+            }
+            rutas.append(r)
+            cur.execute("""
+                INSERT OR IGNORE INTO rutas (
+                    ruta_id, nombre_ruta, origen_terminal_id, origen_terminal,
+                    origen_ciudad, origen_estado, destino_terminal_id,
+                    destino_terminal, destino_ciudad, destino_estado
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                r["ruta_id"], r["nombre_ruta"], r["origen_terminal_id"], r["origen_terminal"],
+                r["origen_ciudad"], r["origen_estado"], r["destino_terminal_id"],
+                r["destino_terminal"], r["destino_ciudad"], r["destino_estado"],
+            ))
+    conn.commit()
+    return conn, rutas
+
+
+def normalizar_marca(raw: str, id_marca=None) -> tuple[str, int]:
+    if id_marca is not None:
+        try:
+            im = int(id_marca)
+            if im == 1:
+                return "ADO", 1
+            if im == 2:
+                return "AU", 1
+            if im == 4:
+                return "ADO PLATINO", 1
+            if im == 5:
+                return "ADO GL", 1
+            return BRAND_ID_MAP.get(im, f"MARCA_{im}"), 0
+        except (TypeError, ValueError):
+            pass
+
+    t = (raw or "").upper().strip()
+    if "PLATINO" in t:
+        return "ADO PLATINO", 1
+    if "ADO GL" in t or "EJECUTIVO" in t:
+        return "ADO GL", 1
+    if t == "AU" or "AUTOBUSES UNIDOS" in t or re.search(r"\bAU\b", t):
+        return "AU", 1
+    if "AEROPUERTO" in t:
+        return "ADO AEROPUERTO", 0
+    if "CONECTA" in t:
+        return "ADO CONECTA", 0
+    if "ADO" in t:
+        return "ADO", 1
+    return (raw.strip() if raw else "SIN_MARCA"), 0
+
+
+def parse_price(txt: str):
+    if not txt:
+        return None
+    m = re.search(r"\$\s*([\d,]+(?:\.\d{1,2})?)", txt)
+    if not m:
+        return None
+    val = float(m.group(1).replace(",", ""))
+    return val if val > 0 else None
+
+
+def parse_api_corridas(corridas_list: list) -> list[dict]:
+    trips = []
+    for c in corridas_list:
+        if not isinstance(c, dict):
+            continue
+        sal_raw = str(c.get("fecHorSal") or c.get("horaCorrida") or "").strip()
+        lleg_raw = str(c.get("fecHorLlegada") or "").strip()
+        m_sal = re.search(r"\b(\d{2}:\d{2})\b", sal_raw)
+        m_lleg = re.search(r"\b(\d{2}:\d{2})\b", lleg_raw)
+        if not m_sal:
+            continue
+        hora_salida = m_sal.group(1)
+        hora_llegada = m_lleg.group(1) if m_lleg else ""
+        duracion = str(c.get("duracion") or "").strip()
+
+        marca, es_4 = normalizar_marca(str(c.get("marca") or ""), c.get("idMarca"))
+
+        precio_base = None
+        precio_promo = None
+        precios = c.get("precio")
+        if isinstance(precios, list) and precios and isinstance(precios[0], dict):
+            p0 = precios[0]
+            for k in ("tarifaNormal", "tarifaBase", "precioNormal", "precio", "tarifa"):
+                if p0.get(k) not in (None, "", 0, "0"):
+                    try:
+                        precio_base = float(p0[k])
+                        break
+                    except (TypeError, ValueError):
+                        pass
+            for k in ("tarifa", "precio", "tarifaPromo", "tarifaDescuento"):
+                if p0.get(k) not in (None, "", 0, "0"):
+                    try:
+                        precio_promo = float(p0[k])
+                        break
+                    except (TypeError, ValueError):
+                        pass
+            if precio_base is None:
+                precio_base = precio_promo
+            if precio_promo is None:
+                precio_promo = precio_base
+            if precio_base is not None and precio_promo is not None and precio_promo > precio_base:
+                precio_base, precio_promo = precio_promo, precio_base
+
+        if precio_base is None:
+            continue
+        trips.append({
+            "hora_salida": hora_salida,
+            "hora_llegada": hora_llegada,
+            "duracion": duracion,
+            "marca": marca,
+            "es_4_marcas": es_4,
+            "precio_base": precio_base,
+            "precio_promo": precio_promo,
+        })
+    return trips
+
+
+async def extract_trips_from_dom(page) -> list[dict]:
+    """Respaldo desde el DOM visible si la respuesta JSON no se capturó."""
+    try:
+        raw_cards = await page.evaluate("""() => {
+            const results = [];
+            const candidates = Array.from(document.querySelectorAll('article, [class*="trip"], [class*="corrida"], [class*="card"], [class*="result"], li, div'));
+            const seen = new Set();
+            for (const el of candidates) {
+                const txt = (el.innerText || '').trim();
+                if (txt.length < 20 || txt.length > 900) continue;
+                const times = txt.match(/\\b\\d{2}:\\d{2}\\b/g);
+                const prices = txt.match(/\\$\\s*[\\d,]+(?:\\.\\d{1,2})?/g);
+                if (!times || times.length < 2 || !prices || prices.length < 1) continue;
+                if (times.length > 4) continue;
+                const key = times.slice(0, 2).join('|') + '|' + prices.join('|');
+                if (seen.has(key)) continue;
+                seen.add(key);
+
+                let brand = '';
+                for (const im of el.querySelectorAll('img')) {
+                    const alt = (im.getAttribute('alt') || '') + ' ' + (im.getAttribute('src') || '');
+                    if (/platino|gl|au|ado|occ|estrella|diamante|colon|texcoco/i.test(alt)) {
+                        brand = alt;
+                        break;
+                    }
+                }
+                const durMatch = txt.match(/(\\d{1,2}\\s*h\\s*\\d{0,2}\\s*m|\\d{1,2}:\\d{2}\\s*h)/i);
+                results.push({
+                    hora_salida: times[0],
+                    hora_llegada: times[1],
+                    duracion: durMatch ? durMatch[0] : '',
+                    prices: prices,
+                    brand_raw: brand,
+                    snippet: txt.slice(0, 240)
+                });
+            }
+            return results;
+        }""")
+    except Exception:
+        return []
+
+    trips = []
+    for c in raw_cards:
+        p_vals = [parse_price(p) for p in c["prices"]]
+        p_vals = [v for v in p_vals if v is not None]
+        if not p_vals:
+            continue
+        precio_base = max(p_vals)
+        precio_promo = min(p_vals) if len(p_vals) > 1 else precio_base
+        marca, es_4 = normalizar_marca(c["brand_raw"] or c["snippet"])
+        trips.append({
+            "hora_salida": c["hora_salida"],
+            "hora_llegada": c["hora_llegada"],
+            "duracion": c["duracion"],
+            "marca": marca,
+            "es_4_marcas": es_4,
+            "precio_base": precio_base,
+            "precio_promo": precio_promo,
+        })
+    return trips
+
+
+async def check_captcha_or_block(page) -> bool:
+    try:
+        txt = (await page.content() or "").lower()
+    except Exception:
+        return False
+    signals = ["captcha", "verify you are human", "cf-turnstile", "access denied"]
+    return any(s in txt for s in signals)
+
+
+async def launch_browser_with_fallback(p, headless: bool):
+    last_err = None
+    for ch in (None, "msedge", "chrome"):
+        try:
+            if ch is None:
+                return await p.chromium.launch(headless=headless)
+            print(f"[Aviso] Chromium falló, intentando con navegador del sistema ({ch})...")
+            return await p.chromium.launch(channel=ch, headless=headless)
+        except Exception as ex:
+            last_err = ex
+    raise last_err
+
+
+async def scrape_route_day(page, route: dict, fecha_viaje: str) -> tuple[str, list[dict], str | None]:
+    """Devuelve (status, trips, error_msg). status en {'done', 'no_trips', 'error', 'captcha'}."""
+    dmy_target, fecha_param = format_fecha_ado(fecha_viaje)
+    url = (
+        f"https://www.ado.com.mx/viajes/"
+        f"terminal-{slugify(route['origen_terminal'])}-a-terminal-{slugify(route['destino_terminal'])}/"
+        f"?fechaIda={fecha_param}"
+    )
+
+    api_state = {"received": False, "corridas": []}
+
+    async def handle_resp(resp):
+        if "alt/corridas" in resp.url and "filtros" not in resp.url and "mobilityado.com" in resp.url:
+            if resp.status == 200:
+                try:
+                    data = await resp.json()
+                    corr = (((data or {}).get("contenido") or {}).get("salida") or {}).get("corridas")
+                    if isinstance(corr, list):
+                        api_state["corridas"] = corr
+                    api_state["received"] = True
+                except Exception:
+                    api_state["received"] = True
+            elif resp.status in (204, 404):
+                api_state["received"] = True
+
+    def on_response(resp):
+        asyncio.create_task(handle_resp(resp))
+
+    page.on("response", on_response)
+    try:
+        await page.goto(url, wait_until="domcontentloaded", timeout=30000)
+        t0 = time.monotonic()
+        saw_no_trips_dom = False
+        while not api_state["received"] and (time.monotonic() - t0) < MAX_WAIT_SECONDS:
+            await asyncio.sleep(0.4)
+            # Corte rápido si el DOM ya muestra "sin corridas" / "no encontramos"
+            if (time.monotonic() - t0) >= 3.0:
+                try:
+                    done_dom = await page.evaluate("""() => {
+                        const t = (document.body && document.body.innerText) ? document.body.innerText : '';
+                        return /no tiene disponibilidad|sin corridas|no encontramos|no hay corridas/i.test(t);
+                    }""")
+                    if done_dom:
+                        saw_no_trips_dom = True
+                        break
+                except Exception:
+                    pass
+
+        if api_state["received"]:
+            await asyncio.sleep(0.2)
+
+        if await check_captcha_or_block(page):
+            return "captcha", [], "captcha"
+
+        trips = []
+        if api_state["corridas"]:
+            trips = parse_api_corridas(api_state["corridas"])
+        elif not api_state["received"]:
+            trips = await extract_trips_from_dom(page)
+
+        if trips:
+            return "done", trips, None
+        if api_state["received"] or saw_no_trips_dom:
+            return "no_trips", [], None
+        return "error", [], "timeout_api"
+
+    except PWTimeout:
+        return "error", [], "timeout"
+    except Exception as ex:
+        return "error", [], str(ex)[:200]
+    finally:
+        try:
+            page.remove_listener("response", on_response)
+        except Exception:
+            pass
+
+
+async def run_block_async(
+    block_num: int,
+    fechas: list[str],
+    workers: int = 2,
+    headless: bool = False,
+    limit: int = 0,
+):
+    csv_path = os.path.join(BASE_DIR, "bloques", f"bloque_{block_num}.csv")
+    db_path = os.path.join(SALIDAS_DIR, f"ado_bloque_{block_num}.db")
+    if not os.path.exists(csv_path):
+        print(f"ERROR: No existe {csv_path}")
+        sys.exit(1)
+
+    conn, rutas = init_db(db_path, csv_path)
+    cur = conn.cursor()
+
+    print(
+        f"=== BLOQUE {block_num} | {len(rutas)} rutas | {len(fechas)} días "
+        f"({fechas[0]} -> {fechas[-1]}) | {workers} pestaña(s) ===",
+        flush=True,
+    )
+
+    stop_event = asyncio.Event()
+    db_lock = asyncio.Lock()
+
+    async with async_playwright() as p:
+        browser = await launch_browser_with_fallback(p, headless=headless)
+        contexts = [
+            await browser.new_context(locale="es-MX", viewport={"width": 1280, "height": 800})
+            for _ in range(workers)
+        ]
+        pages = [await ctx.new_page() for ctx in contexts]
+
+        for day_idx, fecha_viaje in enumerate(fechas, start=1):
+            if stop_event.is_set():
+                break
+
+            done_set = {
+                row[0]
+                for row in cur.execute(
+                    "SELECT ruta_id FROM progreso WHERE fecha_viaje=? AND status IN ('done', 'no_trips')",
+                    (fecha_viaje,),
+                ).fetchall()
+            }
+            pending = [r for r in rutas if r["ruta_id"] not in done_set]
+            if limit > 0:
+                pending = pending[:limit]
+
+            print(
+                f"\n--- DÍA {day_idx}/{len(fechas)}: {fecha_viaje} | "
+                f"Completadas: {len(done_set)}/{len(rutas)} | Pendientes: {len(pending)} ---",
+                flush=True,
+            )
+            if not pending:
+                continue
+
+            q: asyncio.Queue = asyncio.Queue()
+            for r in pending:
+                q.put_nowait(r)
+
+            day_counter = {"done": 0, "trips": 0, "total": len(pending)}
+
+            async def worker_loop(w_id: int, page):
+                if w_id > 1:
+                    await asyncio.sleep(1.5 * (w_id - 1))
+                while not stop_event.is_set():
+                    try:
+                        route = q.get_nowait()
+                    except asyncio.QueueEmpty:
+                        break
+
+                    status, trips, err = await scrape_route_day(page, route, fecha_viaje)
+                    now_iso = datetime.now().isoformat(timespec="seconds")
+
+                    if status == "captcha":
+                        stop_event.set()
+                        print(
+                            f"\n[DETENIDO] Se detectó CAPTCHA o bloqueo en pestaña {w_id} "
+                            f"(ruta_id={route['ruta_id']}, fecha={fecha_viaje}).\n"
+                            "Espera unos minutos y vuelve a ejecutar el script; reanudará donde se quedó.",
+                            flush=True,
+                        )
+                        q.task_done()
+                        break
+
+                    async with db_lock:
+                        inserted = 0
+                        for t in trips:
+                            cur.execute("""
+                                INSERT OR IGNORE INTO corridas_reales (
+                                    ruta_id, origen_terminal_id, destino_terminal_id,
+                                    origen_terminal, destino_terminal, fecha_viaje,
+                                    hora_salida, hora_llegada, duracion, marca, es_4_marcas,
+                                    precio_base, precio_promo, scraped_at
+                                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                            """, (
+                                route["ruta_id"], route["origen_terminal_id"], route["destino_terminal_id"],
+                                route["origen_terminal"], route["destino_terminal"], fecha_viaje,
+                                t["hora_salida"], t["hora_llegada"], t["duracion"],
+                                t["marca"], t["es_4_marcas"], t["precio_base"], t["precio_promo"], now_iso,
+                            ))
+                            inserted += cur.rowcount
+
+                        cur.execute("""
+                            INSERT OR REPLACE INTO progreso (ruta_id, fecha_viaje, status, trips_found, last_error, updated_at)
+                            VALUES (?, ?, ?, ?, ?, ?)
+                        """, (route["ruta_id"], fecha_viaje, status, len(trips), err, now_iso))
+                        conn.commit()
+
+                        day_counter["done"] += 1
+                        day_counter["trips"] += len(trips)
+                        n_done = day_counter["done"]
+                        n_tot = day_counter["total"]
+
+                    if status == "error":
+                        print(
+                            f"[P{w_id} | {n_done}/{n_tot}] ruta_id={route['ruta_id']} -> ERROR: {err}",
+                            flush=True,
+                        )
+                    else:
+                        sample = (
+                            f" (ej. {trips[0]['hora_salida']} {trips[0]['marca']} ${trips[0]['precio_base']:.0f})"
+                            if trips
+                            else ""
+                        )
+                        print(
+                            f"[P{w_id} | {n_done}/{n_tot}] {fecha_viaje} ruta_id={route['ruta_id']} "
+                            f"({route['origen_terminal']} -> {route['destino_terminal']}) -> "
+                            f"{len(trips)} corridas ({inserted} nuevas){sample}",
+                            flush=True,
+                        )
+
+                    q.task_done()
+                    await asyncio.sleep(DELAY_SECONDS)
+
+            tasks = [asyncio.create_task(worker_loop(i + 1, pages[i])) for i in range(workers)]
+            await asyncio.gather(*tasks)
+
+        await browser.close()
+
+    conn.close()
+    print(f"\nBase guardada en: {db_path}", flush=True)
+
+
+def ask_workers_interactive() -> int:
+    if not sys.stdin.isatty():
+        return 2
+    try:
+        raw = input("¿Cuántas pestañas quieres usar en paralelo? (1=lenta, 2=recomendado, 3=rápida) [Enter = 2]: ").strip()
+        if not raw:
+            return 2
+        val = int(raw)
+        if val < 1:
+            return 1
+        if val > 6:
+            print("Máximo recomendado: 6 pestañas. Usando 6.")
+            return 6
+        return val
+    except (ValueError, EOFError):
+        return 2
+
+
+def cli_main(default_block: int):
+    ap = argparse.ArgumentParser(description=f"SCRAPERFINAL ADO — Bloque {default_block} (de 8)")
+    ap.add_argument("--desde", default=DEFAULT_START_DATE, help=f"Fecha inicio YYYY-MM-DD (default: {DEFAULT_START_DATE})")
+    ap.add_argument("--hasta", default=None, help="Fecha fin YYYY-MM-DD (opcional; si se omite usa --dias)")
+    ap.add_argument("--dias", type=int, default=DEFAULT_NUM_DAYS, help=f"Cantidad de días a scrapear (default: {DEFAULT_NUM_DAYS})")
+    ap.add_argument("--workers", type=int, default=None, help="Número de pestañas en paralelo (1 a 6). Si se omite, pregunta al iniciar.")
+    ap.add_argument("--headless", action="store_true", help="Ocultar ventana (no recomendado en ado.com.mx)")
+    ap.add_argument("--limit", type=int, default=0, help="Límite de rutas por día para prueba rápida (0 = todas)")
+    args = ap.parse_args()
+
+    workers = args.workers if args.workers is not None else ask_workers_interactive()
+    workers = max(1, min(6, workers))
+    fechas = build_date_list(args.desde, args.hasta, args.dias)
+    asyncio.run(
+        run_block_async(
+            default_block,
+            fechas=fechas,
+            workers=workers,
+            headless=args.headless,
+            limit=args.limit,
+        )
+    )

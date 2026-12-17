@@ -1,0 +1,8 @@
+salidas/*.db
+salidas/*.db-wal
+salidas/*.db-shm
+salidas/*.csv
+__pycache__/
+*.pyc
+venv/
+.venv/
