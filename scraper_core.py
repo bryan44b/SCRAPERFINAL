@@ -35,6 +35,50 @@ BRAND_ID_MAP = {
     20: "OCC",
 }
 
+# Mapa de nombres de nuestra BD -> slug oficial exacto en ado.com.mx
+# Evita que ADO caiga en su fallback silencioso a Ciudad del Carmen (id=1).
+SLUG_OVERRIDES = {
+    "campeche-alterna-galerias": "alterna-galerias",
+    "caseta-vieja-cdmx": "caseta-vieja",
+    "chalco-de-diaz-covarrubias": "caseta-vieja",
+    "chicontepec": "chicontepec-de-tejeda",
+    "coatzacoalcos-ex-caseta": "ex-caseta",
+    "emiliano-zapata-intermedio": "emiliano-zapata",
+    "emiliano-zapata-tab": "emiliano-zapata",
+    "felipe-carrillo-puerto": "carrillo-puerto",
+    "frontera-comalapa": "comalapa",
+    "huatusco": "huatusco-de-chicuellar",
+    "isla": "villa-isla",
+    "jose-cardel": "cardel",
+    "la-minera-puebla": "la-minera",
+    "lerdo-de-tejada": "ciudad-lerdo",
+    "restaurante-paraiso-2": "rest-paraiso-2",
+    "san-juan-cacahuatepec": "cacahuatepec",
+    "san-juan-teposcolula": "teposcolula",
+    "san-martin-texmelucan": "san-martin",
+    "san-salvador-el-seco": "el-seco",
+    "santa-maria-tecomavaca": "tecomavaca",
+    "santiago-niltepec": "santiago-jilotepec",
+    "santo-domingo-zanatepec": "zanatepec",
+    "tapanatepec": "san-pedro-tapanatepec",
+    "tekax-de-alvaro-obregon": "tekax",
+    "tempoal": "tempoal-de-sanchez",
+    "teotitlan-de-flores-magon": "teotitlan-del-camino",
+    "tezoatlan-de-segura-y-luna": "tezoatlan-de-segura",
+    "tonala": "tonala-ado",
+    "xicotepec": "villa-juarez",
+}
+
+# Terminales que antes no coincidían con el catálogo oficial de ADO (para limpieza segura única)
+AFFECTED_LEGACY_SLUGS = set(SLUG_OVERRIDES.keys()) | {
+    "carlos-a-carrillo", "chiapa-de-corzo", "el-carmen-tequexquitla",
+    "grajales", "gran-cenote-tulum", "paraiso-intermedio",
+    "poza-rica-alterna-petrolera", "quecholac-santa-cruz", "reynosa-alterna",
+    "san-felipe-ixtacuixtla", "san-miguel-huejotzingo", "tampico-alto",
+    "tecolutilla-comalcalco", "terminal-alterna-las-choapas",
+    "villa-tejupam-de-la-union", "xplor",
+}
+
 
 def slugify(text: str) -> str:
     s = text.strip().lower()
@@ -42,6 +86,28 @@ def slugify(text: str) -> str:
     s = "".join(ch for ch in s if not unicodedata.combining(ch))
     s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
     return s
+
+
+def resolve_slug(terminal_name: str) -> str:
+    raw = slugify(terminal_name)
+    return SLUG_OVERRIDES.get(raw, raw)
+
+
+def terminal_matches(expected_slug: str, api_desc: str) -> bool:
+    """Valida que la terminal devuelta por la API de ADO corresponda a la solicitada."""
+    if not api_desc:
+        return True
+    actual = slugify(api_desc)
+    if not actual:
+        return True
+    if actual == expected_slug or expected_slug in actual or actual in expected_slug:
+        return True
+    stop = {"terminal", "central", "ciudad", "de", "del", "la", "las", "los", "san", "santa", "alterna", "ado"}
+    exp_toks = {t for t in expected_slug.split("-") if len(t) >= 3 and t not in stop}
+    act_toks = {t for t in actual.split("-") if len(t) >= 3 and t not in stop}
+    if not exp_toks or not act_toks:
+        return actual == expected_slug
+    return len(exp_toks & act_toks) >= 1
 
 
 def format_fecha_ado(fecha_viaje: str) -> tuple[str, str]:
@@ -146,6 +212,34 @@ def init_db(db_path: str, csv_path: str) -> tuple[sqlite3.Connection, list[dict]
                 r["destino_terminal"], r["destino_ciudad"], r["destino_estado"],
             ))
     conn.commit()
+
+    # Limpieza única y segura: si ya había progreso previo con slugs rotos,
+    # borra SOLO esas rutas afectadas para volver a scrapearlas bien sin perder el resto.
+    fix_flag = cur.execute("SELECT value FROM meta WHERE key='slug_fix_v2'").fetchone()
+    if not fix_flag:
+        prev_prog = cur.execute("SELECT COUNT(*) FROM progreso").fetchone()[0]
+        if prev_prog > 0:
+            affected_rids = [
+                r["ruta_id"]
+                for r in rutas
+                if slugify(r["origen_terminal"]) in AFFECTED_LEGACY_SLUGS
+                or slugify(r["destino_terminal"]) in AFFECTED_LEGACY_SLUGS
+            ]
+            if affected_rids:
+                placeholders = ",".join("?" for _ in affected_rids)
+                cur.execute(f"DELETE FROM corridas_reales WHERE ruta_id IN ({placeholders})", affected_rids)
+                del_c = cur.rowcount
+                cur.execute(f"DELETE FROM progreso WHERE ruta_id IN ({placeholders})", affected_rids)
+                del_p = cur.rowcount
+                if del_p > 0 or del_c > 0:
+                    print(
+                        f"[Ajuste slugs v2] Se limpiaron {del_p} registros de progreso ({del_c} corridas) "
+                        f"solo de rutas con slug corregido; el resto de tu avance ({prev_prog - del_p}) sigue intacto.",
+                        flush=True,
+                    )
+        cur.execute("INSERT OR REPLACE INTO meta (key, value) VALUES ('slug_fix_v2', '1')")
+        conn.commit()
+
     return conn, rutas
 
 
@@ -335,9 +429,11 @@ async def launch_browser_with_fallback(p, headless: bool):
 async def scrape_route_day(page, route: dict, fecha_viaje: str) -> tuple[str, list[dict], str | None]:
     """Devuelve (status, trips, error_msg). status en {'done', 'no_trips', 'error', 'captcha'}."""
     dmy_target, fecha_param = format_fecha_ado(fecha_viaje)
+    orig_slug = resolve_slug(route["origen_terminal"])
+    dest_slug = resolve_slug(route["destino_terminal"])
     url = (
         f"https://www.ado.com.mx/viajes/"
-        f"terminal-{slugify(route['origen_terminal'])}-a-terminal-{slugify(route['destino_terminal'])}/"
+        f"terminal-{orig_slug}-a-terminal-{dest_slug}/"
         f"?fechaIda={fecha_param}"
     )
 
@@ -388,7 +484,15 @@ async def scrape_route_day(page, route: dict, fecha_viaje: str) -> tuple[str, li
 
         trips = []
         if api_state["corridas"]:
-            trips = parse_api_corridas(api_state["corridas"])
+            # Validar que ADO no haya sustituido silenciosamente origen/destino (ej. Ciudad del Carmen id=1)
+            valid_corr = [
+                c for c in api_state["corridas"]
+                if isinstance(c, dict)
+                and terminal_matches(orig_slug, str(c.get("descOrigenTerminal") or ""))
+                and terminal_matches(dest_slug, str(c.get("descDestinoTerminal") or ""))
+            ]
+            if valid_corr:
+                trips = parse_api_corridas(valid_corr)
         elif not api_state["received"]:
             trips = await extract_trips_from_dom(page)
 
