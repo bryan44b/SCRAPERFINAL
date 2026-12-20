@@ -94,20 +94,55 @@ def resolve_slug(terminal_name: str) -> str:
 
 
 def terminal_matches(expected_slug: str, api_desc: str) -> bool:
-    """Valida que la terminal devuelta por la API de ADO corresponda a la solicitada."""
-    if not api_desc:
-        return True
+    """Valida estrictamente que la terminal devuelta por la API de ADO corresponda a la solicitada."""
+    if not api_desc or not expected_slug:
+        return False
     actual = slugify(api_desc)
     if not actual:
+        return False
+    if actual == expected_slug:
         return True
-    if actual == expected_slug or expected_slug in actual or actual in expected_slug:
+
+    # Calificadores que distinguen terminales distintas dentro de la misma ciudad
+    qualifiers = {
+        "norte", "sur", "tapo", "poniente", "t1", "t2", "periferico", "centro",
+        "alterna", "turistica", "intermedio", "aeropuerto", "aicm", "caucel",
+        "galerias", "petrolera", "juarez", "historico", "unica", "caseta", "capu",
+    }
+    exp_parts = set(expected_slug.split("-"))
+    act_parts = set(actual.split("-"))
+    exp_q = exp_parts & qualifiers
+    act_q = act_parts & qualifiers
+    # Si ambas tienen calificadores y no coinciden (ej. mexico-tapo vs central-mexico-norte), rechazar
+    if exp_q and act_q and not (exp_q & act_q):
+        return False
+    # Si una pide un calificador específico de otra terminal (ej. merida-periferico vs merida), rechazar
+    if (exp_q ^ act_q) and (exp_q & {"norte", "sur", "tapo", "t1", "t2", "periferico", "alterna", "turistica", "aeropuerto", "aicm", "caucel"}):
+        return False
+
+    if expected_slug in actual or actual in expected_slug:
         return True
-    stop = {"terminal", "central", "ciudad", "de", "del", "la", "las", "los", "san", "santa", "alterna", "ado"}
-    exp_toks = {t for t in expected_slug.split("-") if len(t) >= 3 and t not in stop}
-    act_toks = {t for t in actual.split("-") if len(t) >= 3 and t not in stop}
+
+    stop = {
+        "terminal", "central", "ciudad", "de", "del", "la", "las", "los",
+        "san", "santa", "alterna", "ado", "mexico", "cdmx",
+    }
+    exp_toks = {t for t in exp_parts if len(t) >= 3 and t not in stop}
+    act_toks = {t for t in act_parts if len(t) >= 3 and t not in stop}
     if not exp_toks or not act_toks:
         return actual == expected_slug
     return len(exp_toks & act_toks) >= 1
+
+
+def fecha_matches(dmy_target: str, corrida_obj: dict) -> bool:
+    """Valida que la corrida devuelta por la API corresponda exactamente a la fecha solicitada (DD/MM/YYYY)."""
+    sal = str(corrida_obj.get("fecHorSal") or "").strip()
+    fcor = str(corrida_obj.get("fechaCorrida") or "").strip()
+    if sal:
+        return sal.startswith(dmy_target) or (dmy_target in sal)
+    if fcor:
+        return fcor.startswith(dmy_target) or (dmy_target in fcor)
+    return False
 
 
 def format_fecha_ado(fecha_viaje: str) -> tuple[str, str]:
@@ -437,9 +472,11 @@ async def scrape_route_day(page, route: dict, fecha_viaje: str) -> tuple[str, li
         f"?fechaIda={fecha_param}"
     )
 
-    api_state = {"received": False, "corridas": []}
+    api_state = {"received": False, "corridas": [], "rate_limited": False, "accept": False}
 
     async def handle_resp(resp):
+        if not api_state["accept"]:
+            return
         if "alt/corridas" in resp.url and "filtros" not in resp.url and "mobilityado.com" in resp.url:
             if resp.status == 200:
                 try:
@@ -452,12 +489,16 @@ async def scrape_route_day(page, route: dict, fecha_viaje: str) -> tuple[str, li
                     api_state["received"] = True
             elif resp.status in (204, 404):
                 api_state["received"] = True
+            elif resp.status in (429, 500, 502, 503, 504):
+                api_state["rate_limited"] = True
+                api_state["received"] = True
 
     def on_response(resp):
         asyncio.create_task(handle_resp(resp))
 
     page.on("response", on_response)
     try:
+        api_state["accept"] = True
         await page.goto(url, wait_until="domcontentloaded", timeout=30000)
         t0 = time.monotonic()
         saw_no_trips_dom = False
@@ -482,25 +523,36 @@ async def scrape_route_day(page, route: dict, fecha_viaje: str) -> tuple[str, li
         if await check_captcha_or_block(page):
             return "captcha", [], "captcha"
 
-        trips = []
+        if api_state["rate_limited"]:
+            await asyncio.sleep(20.0)
+            return "error", [], "rate_limit_429_503"
+
+        if not api_state["received"]:
+            if saw_no_trips_dom:
+                return "no_trips", [], None
+            return "error", [], "timeout_api"
+
+        # Validación estricta: origen, destino Y fecha exacta (sin respaldo por DOM)
         if api_state["corridas"]:
-            # Validar que ADO no haya sustituido silenciosamente origen/destino (ej. Ciudad del Carmen id=1)
-            valid_corr = [
+            date_matched = [
                 c for c in api_state["corridas"]
-                if isinstance(c, dict)
-                and terminal_matches(orig_slug, str(c.get("descOrigenTerminal") or ""))
+                if isinstance(c, dict) and fecha_matches(dmy_target, c)
+            ]
+            if not date_matched:
+                # La API devolvió corridas de OTRA fecha (respaldo silencioso de ADO): NO guardar
+                return "error", [], "fecha_distinta"
+
+            valid_corr = [
+                c for c in date_matched
+                if terminal_matches(orig_slug, str(c.get("descOrigenTerminal") or ""))
                 and terminal_matches(dest_slug, str(c.get("descDestinoTerminal") or ""))
             ]
             if valid_corr:
                 trips = parse_api_corridas(valid_corr)
-        elif not api_state["received"]:
-            trips = await extract_trips_from_dom(page)
+                if trips:
+                    return "done", trips, None
 
-        if trips:
-            return "done", trips, None
-        if api_state["received"] or saw_no_trips_dom:
-            return "no_trips", [], None
-        return "error", [], "timeout_api"
+        return "no_trips", [], None
 
     except PWTimeout:
         return "error", [], "timeout"
@@ -683,7 +735,18 @@ def cli_main(default_block: int):
     ap.add_argument("--workers", type=int, default=None, help="Número de pestañas en paralelo (1 a 6). Si se omite, pregunta al iniciar.")
     ap.add_argument("--headless", action="store_true", help="Ocultar ventana (no recomendado en ado.com.mx)")
     ap.add_argument("--limit", type=int, default=0, help="Límite de rutas por día para prueba rápida (0 = todas)")
+    ap.add_argument("--reset-desde", default=None, help="Opcional: borra progreso y corridas desde YYYY-MM-DD en adelante para re-scrapear limpio")
     args = ap.parse_args()
+
+    if args.reset_desde:
+        db_path = os.path.join(SALIDAS_DIR, f"ado_bloque_{default_block}.db")
+        if os.path.exists(db_path):
+            c = sqlite3.connect(db_path, timeout=30)
+            r1 = c.execute("DELETE FROM corridas_reales WHERE fecha_viaje >= ?", (args.reset_desde,)).rowcount
+            r2 = c.execute("DELETE FROM progreso WHERE fecha_viaje >= ?", (args.reset_desde,)).rowcount
+            c.commit()
+            c.close()
+            print(f"[Reset] Borrados {r2} registros de progreso y {r1} corridas desde {args.reset_desde} en adelante.")
 
     workers = args.workers if args.workers is not None else ask_workers_interactive()
     workers = max(1, min(6, workers))
